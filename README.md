@@ -25,7 +25,7 @@ Like a pet whose state depended on our month savings!!
 - As a user, I want to be able to add an income (amount) to a list of incomes
 - As a user, I want to be able to add an expense to a list of expenses and specify the category of the expense (ie food, entertainment, etc)
 - As a user, I want to be able to view a pie chart of the categories of my expenses and a list of my expenses for the month.
-- As a user, I want to be able to have a bqar graph visualizating my income vs expense for the month.
+- As a user, I want to be able to have a bar graph visualizating my income vs expense for the month.
 - As a user, I want to have a screen pet whose well-being reflects my savings for the month.
 - As a user, I want to be able to feed my pet food to increase it's well-being but the quality of the food can depend on whether my savings is greater than zero.
 
