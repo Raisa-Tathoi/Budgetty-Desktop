@@ -7,10 +7,21 @@ import java.util.List;
 public class Expenses {
 
     private List<Expense> expenses;
+    private Expense expense;
 
+    // creates an empty array list
     public Expenses() {
-        expenses = new ArrayList<>();
+        expenses = new ArrayList<Expense>();
     }
+
+    public void add(Expense expense) {
+        expenses.add(expense);
+    }
+
+    public List<Expense> getExpenses() {
+        return expenses;
+    }
+
 
     //REQUIRES: month to be a valid month
     //EFFECTS: loops through list and adds up all the total expense for given month if income month equals given

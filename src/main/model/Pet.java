@@ -17,6 +17,18 @@ public class Pet {
         health = MAX_HEALTH;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     //MODIFIES: this
     //Effects: calculates health based of savings (more details on scaling to come soon)
     public void updateHealth() {

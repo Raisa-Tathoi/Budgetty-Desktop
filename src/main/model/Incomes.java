@@ -9,8 +9,13 @@ public class Incomes {
     private List<Income> incomes;
 
     public Incomes() {
-        incomes = new ArrayList<>();
+        incomes = new ArrayList<Income>();
     }
+
+    public void add(Income income) {
+        incomes.add(income);
+    }
+
 
     //REQUIRES: month to be a valid month
     //EFFECTS: loops through list and adds up all the total income for given month if income month equals given

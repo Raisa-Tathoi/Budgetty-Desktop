@@ -1,19 +1,31 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class IncomeTest {
     
+    private Income testIncome; 
+
     @BeforeEach
-    void runBefore() {
+    public void runBefore() {
+        
+        testIncome = new Income(1000, "May");
 
     }
 
     @Test
-    void sampleTest() {
-        assertTrue(true);
+    public void testIncomeConstructor() {
+        assertEquals(1000, testIncome.getAmount());
+        assertEquals("May", testIncome.getMonth());
+
+        testIncome.setAmount(2000);
+        assertEquals(2000, testIncome.getAmount());
+
+        testIncome.setMonth("Feb");
+        assertEquals("Feb", testIncome.getMonth());
+
     }
 }
