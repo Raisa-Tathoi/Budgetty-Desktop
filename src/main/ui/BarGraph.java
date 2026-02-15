@@ -1,4 +1,4 @@
-package model;
+package ui;
 
 // help for this class has been taken from stackoverflow:
 // https://stackoverflow.com/questions/29873878/creating-a-simple-bar-chart-in-java-reads-data-and-outputs-bar-graph
