@@ -1,8 +1,179 @@
 package ui;
 
 // creates the console based ui, takes list inputs, feeds pet; 
-// prints total income; prints table list of expenses and categories
+// prints total income & total expenses for given month or category
+
+import model.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+////// a lot of this code is inspired by FlashCardReviewer (lab 4)
 
 public class BudgetApp {
+
+    private Scanner scanner;
+    private boolean isProgramRunning;
+
+    private Incomes incomes;
+    private Expenses expenses;
+
+    // EFFECTS: creates an instance of the FlashcardReviewer console ui application
+    public BudgetApp() {
+        init();
+
+        printDivider();
+        System.out.println("Welcome to the Flashcard Reviewer app!");
+        printDivider();
+
+        while (this.isProgramRunning) {
+            handleMenu();
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: initializes the application with the starting values
+    public void init() {
+        this.incomes = new Incomes();
+        this.expenses = new Expenses();
+        this.scanner = new Scanner(System.in);
+        this.isProgramRunning = true;
+    }
+
+    // EFFECTS: displays and processes inputs for the main menu
+    public void handleMenu() {
+        displayMenu();
+        String input = this.scanner.nextLine();
+        processMenuCommands(input);
+    }
+
+    // EFFECTS: displays a list of commands that can be used in the main menu
+    public void displayMenu() {
+        System.out.println("Please select an option:\n");
+        System.out.println("i: Add a new income");
+        System.out.println("e: Add a new expense");
+        System.out.println("te: View total expense");
+        System.out.println("ti: View total income");
+        System.out.println("q: Exit the application");
+        printDivider();
+    }
+
+    // EFFECTS: processes the user's input in the main menu
+    public void processMenuCommands(String input) {
+        printDivider();
+        switch (input) {
+            case "i":
+                addNewIncome();
+                break;
+            case "e":
+                addNewExpense();
+                break;
+            case "te":
+                viewTotalExpense();
+                break;
+            case "ti":
+                viewTotalIncome();
+                break;
+            case "q":
+                quitApplication();
+                break;
+            default:
+                System.out.println("Invalid option inputted. Please try again.");
+        }
+        printDivider();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a new income to the list of incomes
+    public void addNewIncome() {
+        System.out.println("How much would you like to add:");
+        String amount = this.scanner.nextLine();
+        int a = Integer.valueOf(amount);
+
+        System.out.println("\nWhat month is this for:");
+        String month = this.scanner.nextLine();
+
+        Income income = new Income(a, month);
+
+        this.incomes.add(income);
+        System.out.println("\nNew income successfully added!");
+    }
+
+        // MODIFIES: this
+    // EFFECTS: adds a new income to the list of incomes
+    public void addNewExpense() {
+        System.out.println("How much did you spend:");
+        String amount = this.scanner.nextLine();
+        int a = Integer.valueOf(amount);
+
+        System.out.println("\nWhat month is this for:");
+        String month = this.scanner.nextLine();
+
+        System.out.println("\nOn what did you spend:");
+        String category = this.scanner.nextLine();
+
+        Expense expense = new Expense(a, month, category);
+
+        this.expenses.add(expense);
+        System.out.println("\nNew expense successfully added!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays total income
+    public void viewTotalIncome() {
+        displayTotalIncome(this.incomes);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays total income
+    public void displayTotalIncome(Incomes i) {
+        if (i.getIncomes().isEmpty()) {
+            System.out.println("Error: No incomes this month.");
+            return;
+        } else {
+            System.out.println("Which month's income do you want?");
+            String m = this.scanner.nextLine();
+
+            this.incomes.totalIncomes(m);
+            System.out.println(this.incomes.totalIncomes(m));
+        }
+    }
+
+        // MODIFIES: this
+    // EFFECTS: displays total income
+    public void viewTotalExpense() {
+        displayTotalExpense(this.expenses);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays total income
+    public void displayTotalExpense(Expenses e) {
+        if (e.getExpenses().isEmpty()) {
+            System.out.println("Error: No expenses this month.");
+            return;
+        } else {
+            System.out.println("Which month's expense do you want?");
+            String m = this.scanner.nextLine();
+
+            this.expenses.totalExpenses(m);
+            System.out.println(this.expenses.totalExpenses(m));
+        }
+    }    
+  
+
+
+    // MODIFIES: this
+    // EFFECTS: prints a closing message and marks the program as not running
+    public void quitApplication() {
+        System.out.println("Thanks for using the B app!");
+        System.out.println("Have a good day!");
+        this.isProgramRunning = false;
+    }
+
+    // EFFECTS: prints out a line of dashes to act as a divider
+    private void printDivider() {
+        System.out.println("------------------------------------");
+    }
     
 }
