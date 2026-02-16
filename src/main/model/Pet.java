@@ -11,6 +11,9 @@ public class Pet {
     
     private int health;
     private String name;
+    private int savings;
+    private Incomes incomes;
+    private Expenses expenses;
     
     // creates an instance of pet with given name and at max health
     public Pet(String name) {
@@ -45,6 +48,12 @@ public class Pet {
         //stub
     }
 
+        //effects: calculates the savings for a month
+    public int balance(String month) {
+        savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
+        return savings;
+    }
+    
     //potentially want to add a feedcount that that updates when size of incomes changes
 
 }

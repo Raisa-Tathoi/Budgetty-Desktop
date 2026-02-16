@@ -32,7 +32,8 @@ public class Incomes {
                 totalIncome = totalIncome + i.getAmount();
             
             }
-        } return totalIncome;
+        } 
+        return totalIncome;
 
     }
 

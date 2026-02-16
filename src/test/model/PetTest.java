@@ -36,8 +36,27 @@ public class PetTest {
 
     }
 
-    @Test
-    public void testBalance() {
 
-    }
+ /*    @Test
+    public void testBalance() {
+        Incomes i = new Incomes();
+        Income income1 = new Income(2000, "May");
+        i.add(income1);
+
+        nailsTest = new Expense(100, "May", "Nails");
+        foodTest = new Expense(10, "May", "Food");
+        foodTest2 = new Expense(20, "May", "Food");
+        foodFebTest = new Expense(15, "Feb", "Food");
+        hairTest = new Expense(80, "Sept", "Hair");
+        
+
+        expensesTest = new Expenses();
+        
+        expensesTest.add(foodTest);
+        expensesTest.add(foodTest2);
+        expensesTest.add(nailsTest);
+
+        assertEquals(130, b.balance("May"));
+
+    } */
 }
