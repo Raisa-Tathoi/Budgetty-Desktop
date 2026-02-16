@@ -8,12 +8,17 @@ public class Incomes {
 
     private List<Income> incomes;
 
+    // creates an instance of Incomes with an empty arraylist
     public Incomes() {
         incomes = new ArrayList<Income>();
     }
 
     public void add(Income income) {
         incomes.add(income);
+    }
+
+    public List<Income> getIncomes() {
+        return incomes;
     }
 
 

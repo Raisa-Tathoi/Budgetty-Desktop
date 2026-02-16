@@ -1,6 +1,7 @@
 package model;
 
-// has your phone pet, can feed pet (adds 20 to health score), pet has health scale that depends on savings
+// has your phone pet, can feed pet (adds 20 to health score), 
+// pet has health scale that depends on (totalIncomes - totalExpenses(monthly))
 
 public class Pet {
 
@@ -29,15 +30,22 @@ public class Pet {
         this.name = name;
     }
 
+    //REQUIRES: savings > 
     //MODIFIES: this
     //Effects: calculates health based of savings (more details on scaling to come soon)
+    // (for every 100 dollars, add 10 points? for every -100 minus 10 points?)
     public void updateHealth() {
         //stub
     }
 
+    //REQUIRES: health < MAX_HEALTH - 20
     //MODIFIES: this
     //EFFECTS: adds 20 to pet health
     public void feed() {
         //stub
     }
+
+    //potentially want to add a feedcount that that updates when size of incomes changes
+
 }
+

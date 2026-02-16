@@ -8,6 +8,8 @@ public class Expenses {
 
     private List<Expense> expenses;
     private Expense expense;
+    private int savings;
+    private Incomes incomes;
 
     // creates an empty array list
     public Expenses() {
@@ -36,6 +38,10 @@ public class Expenses {
         return -1; //stub
     }
 
-
+    //effects: calculates the savings for a month
+    public int balance(String month) {
+        savings = incomes.totalIncomes(month) - totalExpenses(month);
+        return savings;
+    }
 
 }

@@ -32,7 +32,12 @@ public class PetTest {
     }
 
     @Test
-    public void testFeeb() {
-        
+    public void testFeed() {
+
+    }
+
+    @Test
+    public void testBalance() {
+
     }
 }

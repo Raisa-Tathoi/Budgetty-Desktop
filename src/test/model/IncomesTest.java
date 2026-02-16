@@ -7,17 +7,21 @@ import org.junit.jupiter.api.Test;
 
 public class IncomesTest {
 
-    private Income febIncome;
-    private Income mayIncome;
+    private Income mayIncome1;
     private Incomes incomesTest;
+    private Income febIncome2;
+    private Income febIncome1;
+    private Income mayIncome2;
 
 
 
     @BeforeEach
     public void runBefore() {
 
-        febIncome = new Income(1000, "Feb");
-        mayIncome = new Income(2000, "May");
+        febIncome1 = new Income(1000, "Feb");
+        febIncome2 = new Income(500, "Feb");
+        mayIncome1 = new Income(2000, "May");
+        mayIncome2 = new Income(300, "May");
 
         incomesTest = new Incomes();
 
@@ -26,15 +30,34 @@ public class IncomesTest {
     @Test
     public void testIncomesConstructor() {
 
+        assertTrue(incomesTest.getIncomes().isEmpty());
+
     }
 
     @Test
     public void totalIncomes1Month() {
+        incomesTest.add(febIncome1);
+        assertEquals(1000, incomesTest.totalIncomes("Feb"));
+
+        incomesTest.add(febIncome2);
+        assertEquals(1500, incomesTest.totalIncomes("Feb"));
+
+        
 
     }
 
     @Test
     public void totalIncomesManyMonth() {
+
+        incomesTest.add(febIncome1);
+        incomesTest.add(febIncome2);
+        incomesTest.add(mayIncome1);
+
+        assertEquals(2000, incomesTest.totalIncomes("May"));
+
+        assertEquals(1500, incomesTest.totalIncomes("Feb"));
+
+
 
     }
 }
