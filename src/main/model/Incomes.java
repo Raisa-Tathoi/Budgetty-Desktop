@@ -23,9 +23,17 @@ public class Incomes {
 
 
     //REQUIRES: month to be a valid month
-    //EFFECTS: loops through list and adds up all the total income for given month if income month equals given
-    public int totalIncomes(String month) {
-        return -1; //stub
+    //EFFECTS: loops through list and adds up all the total income for given month if 
+    // income month equals given
+    public int totalIncomes(String m) {
+        int totalIncome = 0;
+        for (Income i : incomes) {
+            if (m == i.getMonth()) {
+                totalIncome = totalIncome + i.getAmount();
+            
+            }
+        } return totalIncome;
+
     }
 
 }
