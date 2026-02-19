@@ -28,7 +28,7 @@ public class Incomes {
     public int totalIncomes(String m) {
         int totalIncome = 0;
         for (Income i : incomes) {
-            if (m == i.getMonth()) {
+            if (m.equalsIgnoreCase(i.getMonth())) {
                 totalIncome = totalIncome + i.getAmount();
             
             }

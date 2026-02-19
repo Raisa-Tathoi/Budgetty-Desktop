@@ -19,12 +19,12 @@ public class BudgetApp {
     private Incomes incomes;
     private Expenses expenses;
 
-    // EFFECTS: creates an instance of the FlashcardReviewer console ui application
+    // EFFECTS: creates an instance of the BudgetTracker console ui application
     public BudgetApp() {
         init();
 
         printDivider();
-        System.out.println("Welcome to the Flashcard Reviewer app!");
+        System.out.println("Welcome to the Budget Tracking app!");
         printDivider();
 
         while (this.isProgramRunning) {
@@ -55,6 +55,7 @@ public class BudgetApp {
         System.out.println("e: Add a new expense");
         System.out.println("te: View total expense");
         System.out.println("ti: View total income");
+        System.out.println("ai: View all incomes");
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -78,11 +79,15 @@ public class BudgetApp {
             case "q":
                 quitApplication();
                 break;
+            case "ai":
+                viewAllIncomes();
+                break;
             default:
                 System.out.println("Invalid option inputted. Please try again.");
         }
         printDivider();
     }
+
 
     // MODIFIES: this
     // EFFECTS: adds a new income to the list of incomes
@@ -100,7 +105,7 @@ public class BudgetApp {
         System.out.println("\nNew income successfully added!");
     }
 
-        // MODIFIES: this
+    // MODIFIES: this
     // EFFECTS: adds a new income to the list of incomes
     public void addNewExpense() {
         System.out.println("How much did you spend:");
@@ -160,8 +165,20 @@ public class BudgetApp {
             System.out.println(this.expenses.totalExpenses(m));
         }
     }    
-  
 
+    //EFFECTS: prints all incomes on screen
+    public void viewAllIncomes() {
+        if (incomes.getIncomes().isEmpty()) {
+            System.out.println("No incomes recorded.");
+            return;
+        }
+        System.out.println("----- Al Incomes -----");
+        for (Income i: incomes.getIncomes()) {
+            System.out.println(" $" + i.getAmount() + " | " + i.getMonth());
+        }
+
+        printDivider();
+    }
 
     // MODIFIES: this
     // EFFECTS: prints a closing message and marks the program as not running

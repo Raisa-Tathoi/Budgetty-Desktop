@@ -30,7 +30,7 @@ public class Expenses {
     public int totalExpenses(String m) {
         int totalExpense = 0;
         for (Expense e : expenses) {
-            if (m == e.getMonth()) {
+            if (m.equalsIgnoreCase(e.getMonth())) {
                 totalExpense = totalExpense + e.getAmount();
             
             }
