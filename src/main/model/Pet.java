@@ -15,8 +15,10 @@ public class Pet {
     private Incomes incomes;
     private Expenses expenses;
     
-    // creates an instance of pet with given name and at max health
-    public Pet(String name) {
+    // creates an instance of pet with given name and at max health, incomes and expenses
+    public Pet(String name, Incomes incomes, Expenses expenses) {
+        this.incomes = incomes;
+        this.expenses = expenses;
         this.name = name;
         health = MAX_HEALTH;
     }
@@ -48,7 +50,7 @@ public class Pet {
         //stub
     }
 
-        //effects: calculates the savings for a month
+    //effects: calculates the savings for a month
     public int balance(String month) {
         savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
         return savings;

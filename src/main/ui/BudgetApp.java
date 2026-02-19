@@ -1,7 +1,7 @@
 package ui;
 
-// creates the console based ui, takes list inputs, feeds pet; 
-// prints total income & total expenses for given month or category
+// creates the console based ui
+// prints total income & total expenses for given month, all income in list, adds income/expense
 
 import model.*;
 
@@ -172,7 +172,7 @@ public class BudgetApp {
             System.out.println("No incomes recorded.");
             return;
         }
-        System.out.println("----- Al Incomes -----");
+        System.out.println("----- All Incomes -----");
         for (Income i: incomes.getIncomes()) {
             System.out.println(" $" + i.getAmount() + " | " + i.getMonth());
         }
@@ -183,7 +183,7 @@ public class BudgetApp {
     // MODIFIES: this
     // EFFECTS: prints a closing message and marks the program as not running
     public void quitApplication() {
-        System.out.println("Thanks for using the B app!");
+        System.out.println("Thanks for using the Budget app!");
         System.out.println("Have a good day!");
         this.isProgramRunning = false;
     }

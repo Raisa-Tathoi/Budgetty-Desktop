@@ -11,7 +11,7 @@ public class IncomesTest {
     private Incomes incomesTest;
     private Income febIncome2;
     private Income febIncome1;
-    private Income mayIncome2;
+
 
 
 
@@ -21,7 +21,7 @@ public class IncomesTest {
         febIncome1 = new Income(1000, "Feb");
         febIncome2 = new Income(500, "Feb");
         mayIncome1 = new Income(2000, "May");
-        mayIncome2 = new Income(300, "May");
+
 
         incomesTest = new Incomes();
 

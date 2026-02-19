@@ -12,11 +12,26 @@ public class PetTest {
     public static final int FOOD = 20;
     
     private Pet petTest;
+    private Incomes incomesTest;
+    private Expenses expensesTest;
+    private Expense nailsTest;
+    private Expense foodTest;
+    private Expense foodTest2;
+    private Income income1;
     
     @BeforeEach
     void runBefore() {
 
-        petTest = new Pet("Bob");
+        incomesTest = new Incomes();
+        income1 = new Income(2000, "May");
+        
+
+        expensesTest = new Expenses();
+        nailsTest = new Expense(100, "May", "Nails");
+        foodTest = new Expense(10, "May", "Food");
+        foodTest2 = new Expense(20, "May", "Food");
+
+        petTest = new Pet("Bob", incomesTest, expensesTest);
 
     }
 
@@ -37,26 +52,16 @@ public class PetTest {
     }
 
 
- /*    @Test
+     @Test
     public void testBalance() {
-        Incomes i = new Incomes();
-        Income income1 = new Income(2000, "May");
-        i.add(income1);
 
-        nailsTest = new Expense(100, "May", "Nails");
-        foodTest = new Expense(10, "May", "Food");
-        foodTest2 = new Expense(20, "May", "Food");
-        foodFebTest = new Expense(15, "Feb", "Food");
-        hairTest = new Expense(80, "Sept", "Hair");
-        
-
-        expensesTest = new Expenses();
+        incomesTest.add(income1);
         
         expensesTest.add(foodTest);
         expensesTest.add(foodTest2);
         expensesTest.add(nailsTest);
 
-        assertEquals(130, b.balance("May"));
+        assertEquals(1870, petTest.balance("May"));
 
-    } */
+    }
 }
