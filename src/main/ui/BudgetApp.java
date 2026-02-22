@@ -84,6 +84,7 @@ public class BudgetApp {
         System.out.println("te: View total expense");
         System.out.println("ti: View total income");
         System.out.println("ai: View all incomes");
+        System.out.println("p: View pet");
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -111,10 +112,73 @@ public class BudgetApp {
             case "ai":
                 viewAllIncomes();
                 break;
+            case "p":
+                displayPetMenu();
+                String i = this.scanner.nextLine();
+                processPetMenuCommands(i);
+                break;
+            
             default:
                 System.out.println("Invalid option inputted. Please try again.");
         }
         printDivider();
+    }
+
+    // EFFECTS: processes the user's input in the pet menu
+    public void processPetMenuCommands(String i) {
+        printDivider();
+        switch (i) {
+            case "n":
+                editPetName();
+                break;
+            case "m":
+                editPetMonth();
+                break;
+            case "f":
+                feedPet();
+                break;
+            case "b":
+                displayMenu();
+                break;
+        }
+    }
+
+    public void feedPet() {
+        pet.feed();
+        System.out.println("I am fed!");
+        System.out.println("My new health score: " + pet.getHealth());
+    }
+
+    public void editPetMonth() {
+        System.out.println("\nWhat month would you like me to be responsible for?");
+        String m = this.scanner.nextLine();
+        pet.setMonth(m);
+    }
+
+    public void editPetName() {
+        System.out.println("\nWhat's my new name?");
+        String n = this.scanner.nextLine();
+        pet.setName(n);
+    }
+
+    // EFFECTS: displays a list of commands that can be used on pet
+    public void displayPetMenu() {
+        printPet();
+        System.out.println("\nName: " + pet.getName());
+        System.out.println("Month: " + pet.getMonth() + "\n");
+        System.out.println("Health Score: " + pet.getHealth() + "\n");
+        System.out.println("Please select an option:\n");
+        System.out.println("n: Edit name");
+        System.out.println("m: Edit month");
+        System.out.println("f: feed pet");
+        System.out.println("b: Back to main menu");
+        printDivider();
+    }
+
+    public void printPet() {
+        System.out.println( "     /\\_/\\    ");
+        System.out.println( "  = (• . •) = ");
+        System.out.println( "    /     \\    ");
     }
 
 
