@@ -122,5 +122,13 @@ public class PetTest {
 
         assertEquals(MAX_HEALTH, petTest.getHealth());
 
+        // checking pet health stays the same if savings doesnt change
+        petTest.updateHealth(-500);
+        assertEquals((MAX_HEALTH - 500), petTest.getHealth());
+        assertEquals(1870, petTest.balance());
+        assertEquals((MAX_HEALTH - 500), petTest.getHealth());
+
+
+
     }
 }

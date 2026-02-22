@@ -176,9 +176,9 @@ public class BudgetApp {
     }
 
     public void printPet() {
-        System.out.println( "     /\\_/\\    ");
-        System.out.println( "  = (• . •) = ");
-        System.out.println( "    /     \\    ");
+        System.out.println("     /\\_/\\    ");
+        System.out.println("  = (• . •) = ");
+        System.out.println("    /     \\    ");
     }
 
 

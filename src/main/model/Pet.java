@@ -12,7 +12,6 @@ public class Pet {
     
     private int health;
     private String name;
-    private int savings;
     private Incomes incomes;
     private Expenses expenses;
     private String month;
