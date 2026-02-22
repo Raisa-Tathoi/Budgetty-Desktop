@@ -5,12 +5,13 @@ package model;
 
 public class Pet {
 
-    public static final int MAX_HEALTH = 1000;
-    public static final int MIN_HEALTH = -1000;
-    public static final int FOOD = 20;
+    public static final int MAX_HEALTH = 100;
+    public static final int MIN_HEALTH = -100;
+    public static final int FOOD = 2;
     public static final int BASE_HEALTH = 0;
+    public static final int HEALTH_SCALE = 10;
     
-    private int health;
+    private double health;
     private String name;
     private Incomes incomes;
     private Expenses expenses;
@@ -53,7 +54,7 @@ public class Pet {
         return name;
     }
 
-    public int getHealth() {
+    public double getHealth() {
         return health;
     }
 
@@ -62,8 +63,9 @@ public class Pet {
     //Effects: calculates health based on savings
     // (for every 100 dollars, add 100 points for every -100 minus 100 points)
     // unless at max or min, more times u save = higher health point
+    // UPDATE: health = savings/10 makes more sense
     public void updateHealth(int s) {
-        int newHealth = health + s;
+        double newHealth = (s / HEALTH_SCALE);
 
         if (newHealth >= MAX_HEALTH) {
             health = MAX_HEALTH;
@@ -76,7 +78,7 @@ public class Pet {
     }
 
     //MODIFIES: this
-    //EFFECTS: adds 20 to pet health
+    //EFFECTS: adds feed to pet health
     public void feed() {
         if (health <= (MAX_HEALTH - FOOD)) {
             health = health + FOOD;
