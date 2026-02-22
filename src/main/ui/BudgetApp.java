@@ -5,8 +5,10 @@ package ui;
 
 // update: Currently the UI package takes input for a new income and all;
 // Change: when program starts, create a new instance of Pet and asks for which month and name of pet.
-// the new instance of pet creates a new instance of incomes and expenses. all new expenses and incomes are added to that instance
-// when calculating balance of petHealth, it will be based on that specific month. however the Incomes/Expenses objects in pet
+// the new instance of pet creates a new instance of incomes and expenses. 
+// all new expenses and incomes are added to that instance
+// when calculating balance of petHealth, it will be based on that specific month. 
+// however the Incomes/Expenses objects in pet
 // is allowed to have incomes and expenses for many months but they do not get calculated.
 
 import model.*;

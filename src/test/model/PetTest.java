@@ -108,7 +108,7 @@ public class PetTest {
     }
 
 
-     @Test
+    @Test
     public void testBalance() {
 
         petTest.getIncomes().add(income1);
