@@ -16,14 +16,18 @@ public class Pet {
     private Incomes incomes;
     private Expenses expenses;
     private String month;
+    private int lastSavings;
     
     // creates an instance of pet with given name, month, empty list of expenses and incomes at BASE_HEALTH
+    // and 0 as last savings
     public Pet(String name, String month) {
         incomes = new Incomes();
         expenses = new Expenses();
         health = BASE_HEALTH;
         this.month = month;
         this.name = name;
+        lastSavings = 0;
+
     }
 
     public void setName(String name) {
@@ -83,11 +87,16 @@ public class Pet {
     }
 
     // modifies: this
-    //effects: calculates the balance and updatesHealth only if the newsavings is 
+    // effects: calculates the balance and updatesHealth only if the newsavings is 
     // different from last savings
     public int balance() {
-        savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
-        updateHealth(savings);
+        int savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
+
+        if (savings != lastSavings) {
+            updateHealth(savings);
+            lastSavings = savings;
+        }
+
         return savings;        
     }
     
