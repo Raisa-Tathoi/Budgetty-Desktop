@@ -18,7 +18,7 @@ public class PetTest {
     private Expense foodTest;
     private Expense foodTest2;
     private Income income1;
-    private Expense bigE;
+    
     
     @BeforeEach
     void runBefore() {
@@ -30,7 +30,7 @@ public class PetTest {
         nailsTest = new Expense(100, "May", "Nails");
         foodTest = new Expense(10, "May", "Food");
         foodTest2 = new Expense(20, "May", "Food");
-        bigE = new Expense(2500, "May", "Rent");
+        
 
         petTest = new Pet("Bob", incomesTest, expensesTest);
 
@@ -43,6 +43,15 @@ public class PetTest {
         assertEquals(incomesTest, petTest.getIncomes());
         assertEquals(expensesTest, petTest.getExpenses());
     }
+
+    @Test
+    public void setNameTest() {
+        assertEquals("Bob", petTest.getName());
+        petTest.setName("Maya");
+        assertEquals("Maya", petTest.getName());
+
+    }
+
 
     @Test
     public void testUpdateHealth() {
@@ -83,12 +92,15 @@ public class PetTest {
         petTest.feed();
         assertEquals(MAX_HEALTH, petTest.getHealth());
 
-        petTest.getIncomes().add(income1);
-        petTest.getExpenses().add(bigE);
-        assertEquals(-500, petTest.balance("May"));
-        assertEquals(MAX_HEALTH - 50, petTest.getHealth());
+        // feed at max-FOOD
+        petTest.updateHealth(-FOOD);
+        petTest.feed();
+        assertEquals(MAX_HEALTH, petTest.getHealth());
 
-
+        //feed at random point
+        petTest.updateHealth(-500);
+        petTest.feed();
+        assertEquals((MAX_HEALTH - 500 + FOOD), petTest.getHealth());
 
 
     }

@@ -59,6 +59,7 @@ public class BudgetApp {
     }
 
     // EFFECTS: processes the user's input in the main menu
+    @SuppressWarnings("methodlength")
     public void processMenuCommands(String input) {
         printDivider();
         switch (input) {
