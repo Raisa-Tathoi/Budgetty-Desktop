@@ -82,7 +82,9 @@ public class Pet {
         }
     }
 
-    //effects: calculates the savings for a month
+    // modifies: this
+    //effects: calculates the balance and updatesHealth only if the newsavings is 
+    // different from last savings
     public int balance() {
         savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
         updateHealth(savings);
