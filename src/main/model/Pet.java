@@ -8,6 +8,7 @@ public class Pet {
     public static final int MAX_HEALTH = 1000;
     public static final int MIN_HEALTH = -1000;
     public static final int FOOD = 20;
+    public static final int BASE_HEALTH = 0;
     
     private int health;
     private String name;
@@ -16,11 +17,11 @@ public class Pet {
     private Expenses expenses;
     private String month;
     
-    // creates an instance of pet with given name, month, empty list of expenses and incomes at max health
+    // creates an instance of pet with given name, month, empty list of expenses and incomes at BASE_HEALTH
     public Pet(String name, String month) {
         incomes = new Incomes();
         expenses = new Expenses();
-        health = MAX_HEALTH;
+        health = BASE_HEALTH;
         this.month = month;
         this.name = name;
     }

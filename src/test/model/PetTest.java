@@ -9,6 +9,7 @@ public class PetTest {
 
     public static final int MAX_HEALTH = 1000;
     public static final int MIN_HEALTH = -1000;
+    public static final int BASE_HEALTH = 0;
     public static final int FOOD = 20;
     
     private Pet petTest;
@@ -37,7 +38,7 @@ public class PetTest {
     @Test
     public void testPetConstructor() {
         assertEquals("Bob", petTest.getName());
-        assertEquals(MAX_HEALTH, petTest.getHealth());
+        assertEquals(BASE_HEALTH, petTest.getHealth());
         assertTrue(petTest.getIncomes().getIncomes().isEmpty());
         assertTrue(petTest.getExpenses().getExpenses().isEmpty());
         assertEquals("May", petTest.getMonth());
@@ -55,9 +56,9 @@ public class PetTest {
     @Test
     public void testUpdateHealth() {
 
-        //at max health
-        assertEquals(MAX_HEALTH, petTest.getHealth());
-        petTest.updateHealth(1);
+        //over max health
+        assertEquals(BASE_HEALTH, petTest.getHealth());
+        petTest.updateHealth(1001);
         assertEquals(MAX_HEALTH, petTest.getHealth());
 
         // lower than max_health
@@ -87,6 +88,8 @@ public class PetTest {
     public void testFeed() {
 
         // feed at max
+        assertEquals(BASE_HEALTH, petTest.getHealth());
+        petTest.updateHealth(1000);
         assertEquals(MAX_HEALTH, petTest.getHealth());
         petTest.feed();
         assertEquals(MAX_HEALTH, petTest.getHealth());
