@@ -59,9 +59,9 @@ public class Pet {
 
     //REQUIRES: savings > 
     //MODIFIES: this
-    //Effects: calculates health based of savings (more details on scaling to come soon)
-    // (for every 100 dollars, add 100 points? for every -100 minus 100 points), health = savings
-    // unless at max or min
+    //Effects: calculates health based on savings
+    // (for every 100 dollars, add 100 points for every -100 minus 100 points)
+    // unless at max or min, more times u save = higher health point
     public void updateHealth(int s) {
         int newHealth = health + s;
 

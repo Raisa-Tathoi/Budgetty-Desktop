@@ -140,6 +140,9 @@ public class BudgetApp {
             case "b":
                 displayMenu();
                 break;
+            default:
+                System.out.println("Invalid pet input. Please try again!");
+
         }
     }
 
@@ -233,7 +236,6 @@ public class BudgetApp {
             System.out.println("Which month's income do you want?");
             String m = this.scanner.nextLine();
 
-            this.incomes.totalIncomes(m);
             System.out.println(this.incomes.totalIncomes(m));
             
         }
@@ -255,7 +257,6 @@ public class BudgetApp {
             System.out.println("Which month's expense do you want?");
             String m = this.scanner.nextLine();
 
-            this.expenses.totalExpenses(m);
             System.out.println(this.expenses.totalExpenses(m));
         }
     }    
