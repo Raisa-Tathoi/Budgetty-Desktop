@@ -84,7 +84,6 @@ public class BudgetApp {
         System.out.println("te: View total expense");
         System.out.println("ti: View total income");
         System.out.println("ai: View all incomes");
-        System.out.println("b: View balance");
         System.out.println("q: Exit the application");
         printDivider();
     }
