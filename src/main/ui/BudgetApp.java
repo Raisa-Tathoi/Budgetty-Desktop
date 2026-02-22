@@ -146,6 +146,7 @@ public class BudgetApp {
         }
     }
 
+    // effects: calls feed on pet and displays updated health
     public void feedPet() {
         pet.feed();
         System.out.println("I am fed!");
