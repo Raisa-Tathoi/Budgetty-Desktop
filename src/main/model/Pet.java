@@ -14,13 +14,27 @@ public class Pet {
     private int savings;
     private Incomes incomes;
     private Expenses expenses;
+    private String month;
     
-    // creates an instance of pet with given name and at max health, incomes and expenses
-    public Pet(String name, Incomes incomes, Expenses expenses) {
-        this.incomes = incomes;
-        this.expenses = expenses;
-        this.name = name;
+    // creates an instance of pet with given name, month, empty list of expenses and incomes at max health
+    public Pet(String name, String month) {
+        incomes = new Incomes();
+        expenses = new Expenses();
         health = MAX_HEALTH;
+        this.month = month;
+        this.name = name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setMonth(String month) {
+        this.month = month;
+    }
+
+    public String getMonth() {
+        return month;
     }
 
     public Incomes getIncomes() {
@@ -37,10 +51,6 @@ public class Pet {
 
     public int getHealth() {
         return health;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     //REQUIRES: savings > 
@@ -72,7 +82,7 @@ public class Pet {
     }
 
     //effects: calculates the savings for a month
-    public int balance(String month) {
+    public int balance() {
         savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
         updateHealth(savings);
         return savings;        
