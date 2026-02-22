@@ -9,7 +9,6 @@ package ui;
 // when calculating balance of petHealth, it will be based on that specific month. however the Incomes/Expenses objects in pet
 // is allowed to have incomes and expenses for many months but they do not get calculated.
 
-
 import model.*;
 
 import java.util.Scanner;
@@ -23,6 +22,7 @@ public class BudgetApp {
 
     private Incomes incomes;
     private Expenses expenses;
+    private Pet pet;
 
     // EFFECTS: creates an instance of the BudgetTracker console ui application
     public BudgetApp() {
@@ -32,16 +32,36 @@ public class BudgetApp {
         System.out.println("Welcome to the Budget Tracking app!");
         printDivider();
 
+        customizePet();
+
         while (this.isProgramRunning) {
             handleMenu();
         }
     }
 
+    // MODIFIES: pet
+    // EFFECTS: sets pet name and month
+    public void customizePet() {
+
+        System.out.println("What would you like to name your money friend?");
+        String n = this.scanner.nextLine();
+        pet.setName(n);
+
+        System.out.println("\nWhat month is your pet responsible for?");
+        String m = this.scanner.nextLine();
+        pet.setMonth(m);
+
+        System.out.println("\nHello! I am " + n + "!");
+        System.out.println("Here to help you track your finances for " + m + "!\n");
+
+    }
+
     // MODIFIES: this
     // EFFECTS: initializes the application with the starting values
     public void init() {
-        this.incomes = new Incomes();
-        this.expenses = new Expenses();
+        this.pet = new Pet(null, null);
+        this.incomes = pet.getIncomes();
+        this.expenses = pet.getExpenses();
         this.scanner = new Scanner(System.in);
         this.isProgramRunning = true;
     }
@@ -55,12 +75,14 @@ public class BudgetApp {
 
     // EFFECTS: displays a list of commands that can be used in the main menu
     public void displayMenu() {
+        System.out.println("\nCurrent Balance for " + pet.getMonth() + ": " + pet.balance() + "\n");
         System.out.println("Please select an option:\n");
         System.out.println("i: Add a new income");
         System.out.println("e: Add a new expense");
         System.out.println("te: View total expense");
         System.out.println("ti: View total income");
         System.out.println("ai: View all incomes");
+        System.out.println("b: View balance");
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -148,6 +170,7 @@ public class BudgetApp {
 
             this.incomes.totalIncomes(m);
             System.out.println(this.incomes.totalIncomes(m));
+            
         }
     }
 
