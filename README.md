@@ -27,7 +27,9 @@ Like a pet whose state depended on our month savings!!
 - As a user, I want to be able to view a pie chart of the categories of my expenses and a list of my expenses for the month.
 - As a user, I want to be able to have a bar graph visualizating my income vs expense for the month.
 - As a user, I want to have a screen pet whose well-being reflects my savings for the month.
-- As a user, I want to be able to feed my pet food to increase it's well-being but the quality of the food can depend on whether my savings is greater than zero.
+- As a user, I want to be able to feed my pet food to increase it's well-being 
+- As a user, when I try to quit the application, I want to be reminded to save my progress (pet, expenses & income) and have the option to do so or not
+- As a user, I want to have the option to restart from my previous progress or start new when I open the application
 
 
 
