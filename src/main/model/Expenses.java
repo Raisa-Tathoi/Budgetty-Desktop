@@ -7,9 +7,7 @@ import java.util.List;
 public class Expenses {
 
     private List<Expense> expenses;
-    private Expense expense;
-    private int savings;
-    private Incomes incomes;
+
 
     // creates an empty array list
     public Expenses() {

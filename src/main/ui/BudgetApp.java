@@ -5,8 +5,6 @@ package ui;
 
 import model.*;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 ////// a lot of this code is inspired by FlashCardReviewer (lab 4)

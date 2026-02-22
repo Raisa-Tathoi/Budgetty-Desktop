@@ -5,8 +5,8 @@ package model;
 
 public class Pet {
 
-    public static final int MAX_HEALTH = 100;
-    public static final int MIN_HEALTH = -100;
+    public static final int MAX_HEALTH = 1000;
+    public static final int MIN_HEALTH = -1000;
     public static final int FOOD = 20;
     
     private int health;
@@ -21,6 +21,14 @@ public class Pet {
         this.expenses = expenses;
         this.name = name;
         health = MAX_HEALTH;
+    }
+
+    public Incomes getIncomes() {
+        return incomes;
+    }
+
+    public Expenses getExpenses() {
+        return expenses;
     }
 
     public String getName() {
@@ -38,22 +46,36 @@ public class Pet {
     //REQUIRES: savings > 
     //MODIFIES: this
     //Effects: calculates health based of savings (more details on scaling to come soon)
-    // (for every 100 dollars, add 10 points? for every -100 minus 10 points?)
-    public void updateHealth() {
-        //stub
+    // (for every 100 dollars, add 100 points? for every -100 minus 100 points), health = savings
+    // unless at max or min
+    public void updateHealth(int s) {
+        int newHealth = health + s;
+
+        if (newHealth >= MAX_HEALTH) {
+            health = MAX_HEALTH;
+        } else if (newHealth <= MIN_HEALTH) {
+            health = MIN_HEALTH;
+        } else {
+            health = newHealth;
+        }
+
     }
 
-    //REQUIRES: health < MAX_HEALTH - 20
     //MODIFIES: this
     //EFFECTS: adds 20 to pet health
     public void feed() {
-        //stub
+        if (health <= (MAX_HEALTH - FOOD)) {
+            health = health + FOOD;
+        } else {
+            health = MAX_HEALTH;
+        }
     }
 
     //effects: calculates the savings for a month
     public int balance(String month) {
         savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
-        return savings;
+        updateHealth(savings);
+        return savings;        
     }
     
     //potentially want to add a feedcount that that updates when size of incomes changes
