@@ -41,6 +41,23 @@ public class BudgetApp {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: initializes the application with the starting values
+    public void init() {
+        this.pet = new Pet(null, null);
+        this.incomes = pet.getIncomes();
+        this.expenses = pet.getExpenses();
+        this.scanner = new Scanner(System.in);
+        this.isProgramRunning = true;
+    }
+
+    // EFFECTS: displays and processes inputs for the main menu
+    public void handleMenu() {
+        displayMainMenu();
+        String input = this.scanner.nextLine();
+        processMenuCommands(input);
+    }
+
     // MODIFIES: pet
     // EFFECTS: sets pet name and month
     public void customizePet() {
@@ -58,33 +75,15 @@ public class BudgetApp {
 
     }
 
-    // MODIFIES: this
-    // EFFECTS: initializes the application with the starting values
-    public void init() {
-        this.pet = new Pet(null, null);
-        this.incomes = pet.getIncomes();
-        this.expenses = pet.getExpenses();
-        this.scanner = new Scanner(System.in);
-        this.isProgramRunning = true;
-    }
-
-    // EFFECTS: displays and processes inputs for the main menu
-    public void handleMenu() {
-        displayMenu();
-        String input = this.scanner.nextLine();
-        processMenuCommands(input);
-    }
-
     // EFFECTS: displays a list of commands that can be used in the main menu
-    public void displayMenu() {
+    public void displayMainMenu() {
         System.out.println("\nCurrent Balance for " + pet.getMonth() + ": " + pet.balance() + "\n");
+
         System.out.println("Please select an option:\n");
-        System.out.println("i: Add a new income");
-        System.out.println("e: Add a new expense");
-        System.out.println("te: View total expense");
-        System.out.println("ti: View total income");
-        System.out.println("ai: View all incomes");
-        System.out.println("p: View pet");
+        System.out.println("e: Expenses Menu");        
+        System.out.println("i: Income Menu");        
+        System.out.println("p: Pet Menu");
+
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -94,28 +93,27 @@ public class BudgetApp {
     public void processMenuCommands(String input) {
         printDivider();
         switch (input) {
+
             case "i":
-                addNewIncome();
+                displayIncomeMenu();
+                String in = this.scanner.nextLine();
+                processIncomeMenuCommands(in);
                 break;
+
             case "e":
-                addNewExpense();
+                displayExpenseMenu();
+                String inp = this.scanner.nextLine();
+                processExpenseMenuCommands(inp);
                 break;
-            case "te":
-                viewTotalExpense();
-                break;
-            case "ti":
-                viewTotalIncome();
-                break;
-            case "q":
-                quitApplication();
-                break;
-            case "ai":
-                viewAllIncomes();
-                break;
+
             case "p":
                 displayPetMenu();
                 String i = this.scanner.nextLine();
                 processPetMenuCommands(i);
+                break;
+            
+            case "q":
+                quitApplication();
                 break;
             
             default:
@@ -124,21 +122,126 @@ public class BudgetApp {
         printDivider();
     }
 
+    //EFFECTS: displays income menus
+    public void displayIncomeMenu() {
+        System.out.println("ai: Add a new income");
+        System.out.println("ti: View total income");
+        System.out.println("vi: View all incomes");
+        System.out.println("b: Back to main menu");
+        printDivider();
+    }
+
+    //EFFECTS: processes income menu commands
+    @SuppressWarnings("methodlength")
+    public void processIncomeMenuCommands(String in) {
+        printDivider();
+        switch (in) {
+            case "ai":
+                addNewIncome();
+                displayIncomeMenu();
+                String i = this.scanner.nextLine();                
+                processIncomeMenuCommands(i);
+                break;
+            case "ti":
+                viewTotalIncome();
+                displayIncomeMenu();
+                String inp = this.scanner.nextLine();                
+                processIncomeMenuCommands(inp);
+                break;
+            case "vi":
+                viewAllIncomes();
+                displayIncomeMenu();
+                String input = this.scanner.nextLine();                
+                processIncomeMenuCommands(input);
+                break;
+            case "b":
+                displayMainMenu();
+                break;
+            default:
+                System.out.println("Invalid input. Please try again!");
+        }
+        
+    }
+
+    //EFFECTS: displays income menus
+    public void displayExpenseMenu() {
+        System.out.println("ae: Add a new expense");
+        System.out.println("te: View total expense");
+        System.out.println("ve: View all expenses");
+        System.out.println("b: Back to main menu");
+        printDivider();
+    }
+
+    @SuppressWarnings("methodlength")
+    public void processExpenseMenuCommands(String inp) {
+        printDivider();
+        switch (inp) {
+            case "ae":
+                addNewExpense();
+                displayExpenseMenu();
+                String i = this.scanner.nextLine();                
+                processExpenseMenuCommands(i);
+                break;
+            case "te":
+                viewTotalExpense();
+                displayExpenseMenu();
+                String in = this.scanner.nextLine();                
+                processExpenseMenuCommands(in);
+                break;
+            case "ve":
+                viewAllExpenses();;
+                displayExpenseMenu();
+                String input = this.scanner.nextLine();                
+                processExpenseMenuCommands(input);
+                break;
+            case "b":
+                displayMainMenu();
+                break;
+            default:
+                System.out.println("Invalid input. Please try again!");
+        }
+    }
+
+    // EFFECTS: displays a list of commands that can be used on pet
+    public void displayPetMenu() {
+        printPet();
+        System.out.println("\nName: " + pet.getName());
+        System.out.println("Month: " + pet.getMonth() + "\n");
+        System.out.println("Health Score: " + pet.getHealth() + "\n");
+        System.out.println("Please select an option:\n");
+        System.out.println("n: Edit name");
+        System.out.println("m: Edit month");
+        System.out.println("f: feed pet");
+        System.out.println("b: Back to main menu");
+        printDivider();
+    }
+
+    @SuppressWarnings("methodlength")
     // EFFECTS: processes the user's input in the pet menu
     public void processPetMenuCommands(String i) {
+        
         printDivider();
         switch (i) {
             case "n":
                 editPetName();
+                displayPetMenu();
+                String in = this.scanner.nextLine();                
+                processPetMenuCommands(in);
                 break;
             case "m":
                 editPetMonth();
+                displayPetMenu();
+                String inp = this.scanner.nextLine();                
+                processPetMenuCommands(inp);
                 break;
             case "f":
                 feedPet();
+                displayPetMenu();
+                String input = this.scanner.nextLine();                
+                processPetMenuCommands(input);
                 break;
             case "b":
-                displayMenu();
+                displayMainMenu();
                 break;
             default:
                 System.out.println("Invalid pet input. Please try again!");
@@ -165,26 +268,11 @@ public class BudgetApp {
         pet.setName(n);
     }
 
-    // EFFECTS: displays a list of commands that can be used on pet
-    public void displayPetMenu() {
-        printPet();
-        System.out.println("\nName: " + pet.getName());
-        System.out.println("Month: " + pet.getMonth() + "\n");
-        System.out.println("Health Score: " + pet.getHealth() + "\n");
-        System.out.println("Please select an option:\n");
-        System.out.println("n: Edit name");
-        System.out.println("m: Edit month");
-        System.out.println("f: feed pet");
-        System.out.println("b: Back to main menu");
-        printDivider();
-    }
-
     public void printPet() {
         System.out.println("     /\\_/\\    ");
         System.out.println("  = (• . •) = ");
         System.out.println("    /     \\    ");
     }
-
 
     // MODIFIES: this
     // EFFECTS: adds a new income to the list of incomes
@@ -200,25 +288,6 @@ public class BudgetApp {
 
         this.incomes.add(income);
         System.out.println("\nNew income successfully added!");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: adds a new income to the list of incomes
-    public void addNewExpense() {
-        System.out.println("How much did you spend:");
-        String amount = this.scanner.nextLine();
-        int a = Integer.valueOf(amount);
-
-        System.out.println("\nWhat month is this for:");
-        String month = this.scanner.nextLine();
-
-        System.out.println("\nOn what did you spend:");
-        String category = this.scanner.nextLine();
-
-        Expense expense = new Expense(a, month, category);
-
-        this.expenses.add(expense);
-        System.out.println("\nNew expense successfully added!");
     }
 
     // MODIFIES: this
@@ -242,8 +311,41 @@ public class BudgetApp {
         }
     }
 
-        // MODIFIES: this
-    // EFFECTS: displays total income
+    //EFFECTS: prints all incomes on screen
+    public void viewAllIncomes() {
+        if (incomes.getIncomes().isEmpty()) {
+            System.out.println("No incomes recorded.");
+            return;
+        }
+        System.out.println("----- All Incomes -----");
+        for (Income i: incomes.getIncomes()) {
+            System.out.println(" $" + i.getAmount() + " | " + i.getMonth());
+        }
+
+        printDivider();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a new income to the list of incomes
+    public void addNewExpense() {
+        System.out.println("How much did you spend:");
+        String amount = this.scanner.nextLine();
+        int a = Integer.valueOf(amount);
+
+        System.out.println("\nWhat month is this for:");
+        String month = this.scanner.nextLine();
+
+        System.out.println("\nOn what did you spend:");
+        String category = this.scanner.nextLine();
+
+        Expense expense = new Expense(a, month, category);
+
+        this.expenses.add(expense);
+        System.out.println("\nNew expense successfully added!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: displays total expense
     public void viewTotalExpense() {
         displayTotalExpense(this.expenses);
     }
@@ -262,15 +364,16 @@ public class BudgetApp {
         }
     }    
 
-    //EFFECTS: prints all incomes on screen
-    public void viewAllIncomes() {
-        if (incomes.getIncomes().isEmpty()) {
-            System.out.println("No incomes recorded.");
+
+    //EFFECTS: prints all expenses on screen
+    public void viewAllExpenses() {
+        if (expenses.getExpenses().isEmpty()) {
+            System.out.println("No expenses recorded.");
             return;
         }
-        System.out.println("----- All Incomes -----");
-        for (Income i: incomes.getIncomes()) {
-            System.out.println(" $" + i.getAmount() + " | " + i.getMonth());
+        System.out.println("----- All Expenses -----");
+        for (Expense e: expenses.getExpenses()) {
+            System.out.println(" $" + e.getAmount() + " | " + e.getCategory() + " | " + e.getMonth());
         }
 
         printDivider();
