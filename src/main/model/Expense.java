@@ -1,6 +1,6 @@
 package model;
 
-// has expense, with amount, month and category
+// Expense with amount, month and category
 
 public class Expense {
 

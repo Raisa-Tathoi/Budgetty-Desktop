@@ -2,8 +2,8 @@ package model;
 
 
 
-// has your phone pet, can feed pet (adds 20 to health score), 
-// pet has health scale that depends on (totalIncomes - totalExpenses(monthly))
+// has your screen pet, can feed pet (adds 2 to health score), 
+// pet has health scale that depends on balance, income and expenses for the month live inside pet
 
 public class Pet {
 
@@ -20,8 +20,8 @@ public class Pet {
     private String month;
     private int lastSavings;
     
-    // creates an instance of pet with given name, month, empty list of expenses and incomes at BASE_HEALTH
-    // and 0 as last savings
+    // EFECTS: creates an instance of pet with given name, month, empty list of expenses and incomes at BASE_HEALTH
+    //         and 0 as last savings
     public Pet(String name, String month) {
         incomes = new Incomes();
         expenses = new Expenses();
@@ -60,12 +60,9 @@ public class Pet {
         return health;
     }
 
-    //REQUIRES: savings > 
-    //MODIFIES: this
-    //Effects: calculates health based on savings
-    // (for every 100 dollars, add 100 points for every -100 minus 100 points)
-    // unless at max or min, more times u save = higher health point
-    // UPDATE: health = savings/10 makes more sense
+    // MODIFIES: this
+    // Effects: calculates health based on savings, health is current savings divided by healthscale
+    //          unless newHealth is at max or min, so health is only updated if -1000 <= savings <= 1000
     public void updateHealth(int s) {
         double newHealth = (s / HEALTH_SCALE);
 
@@ -76,11 +73,12 @@ public class Pet {
         } else {
             health = newHealth;
         }
-
     }
 
     //MODIFIES: this
-    //EFFECTS: adds feed to pet health
+    //EFFECTS: adds food (assinged number) to pet health if it is 
+    //         less than or equal to max when food added or else
+    //         health = max
     public void feed() {
         if (health <= (MAX_HEALTH - FOOD)) {
             health = health + FOOD;
@@ -89,9 +87,9 @@ public class Pet {
         }
     }
 
-    // modifies: this
-    // effects: calculates the balance and updatesHealth only if the newsavings is 
-    // different from last savings
+    // MODIFIES: this
+    // EFFECTS: calculates the balance w/ total income for pet's month - total expense
+    //          and updatesHealth only if the newsavings is different from last savings
     public int balance() {
         int savings = incomes.totalIncomes(month) - expenses.totalExpenses(month);
 

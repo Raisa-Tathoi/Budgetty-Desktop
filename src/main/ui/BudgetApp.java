@@ -9,7 +9,8 @@ package ui;
 // all new expenses and incomes are added to that instance
 // when calculating balance of petHealth, it will be based on that specific month. 
 // however the Incomes/Expenses objects in pet
-// is allowed to have incomes and expenses for many months but they do not get calculated.
+// is allowed to have incomes and expenses for many months but 
+// they do not get calculated in balance unless u change the pet month
 
 import model.*;
 
@@ -87,7 +88,8 @@ public class BudgetApp {
 
     }
 
-    // EFFECTS: displays a list of commands that can be used in the main menu
+    // EFFECTS: displays current balance for pet month and 
+    //          a list of sub-menus that can be accessed thru the main menu + quit option
     public void displayMainMenu() {
         System.out.println("\nCurrent Balance for " + pet.getMonth() + ": " + pet.balance() + "\n");
 
@@ -175,7 +177,7 @@ public class BudgetApp {
         
     }
 
-    //EFFECTS: displays income menus
+    //EFFECTS: displays expense menus
     public void displayExpenseMenu() {
         System.out.println("ae: Add a new expense");
         System.out.println("te: View total expense");
@@ -184,6 +186,7 @@ public class BudgetApp {
         printDivider();
     }
 
+    //EFFECTS: processes expense menu commands
     @SuppressWarnings("methodlength")
     public void processExpenseMenuCommands(String inp) {
         printDivider();
@@ -215,6 +218,7 @@ public class BudgetApp {
     }
 
     // EFFECTS: displays a list of commands that can be used on pet
+    //          display pet, pet name, month and health
     public void displayPetMenu() {
         printPet();
         System.out.println("\nName: " + pet.getName());
@@ -228,8 +232,8 @@ public class BudgetApp {
         printDivider();
     }
 
-    @SuppressWarnings("methodlength")
     // EFFECTS: processes the user's input in the pet menu
+    @SuppressWarnings("methodlength")
     public void processPetMenuCommands(String i) {
         
         printDivider();
@@ -261,13 +265,14 @@ public class BudgetApp {
         }
     }
 
-    // effects: calls feed on pet and displays updated health
+    // EFFECTS: calls feed on pet and displays updated health
     public void feedPet() {
         pet.feed();
         System.out.println("I am fed!");
         System.out.println("My new health score: " + pet.getHealth());
     }
 
+    //EFFECTS: edit the month that pet is responsible for
     public void editPetMonth() {
 
         System.out.println("\nWhat month would you like me to be responsible for?");
@@ -278,12 +283,14 @@ public class BudgetApp {
         pet.setMonth(m);
     }
 
+    //EFFECTS: edit pet name
     public void editPetName() {
         System.out.println("\nWhat's my new name?");
         String n = this.scanner.nextLine();
         pet.setName(n);
     }
 
+    // EFFECTS: prints a simplified version of pet image on the console
     public void printPet() {
         System.out.println("     /\\_/\\    ");
         System.out.println("  = (• . •) = ");
@@ -315,7 +322,7 @@ public class BudgetApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: displays total income
+    // EFFECTS: displays total income, but if there is no income prompts u to enter one
     public void displayTotalIncome(Incomes i) {
         if (i.getIncomes().isEmpty()) {
             System.out.println("Error: No incomes this month.");
@@ -332,7 +339,7 @@ public class BudgetApp {
         }
     }
 
-    //EFFECTS: prints all incomes on screen
+    //EFFECTS: prints all incomes on screen if incomes isnt empty
     public void viewAllIncomes() {
         if (incomes.getIncomes().isEmpty()) {
             System.out.println("No incomes recorded.");
@@ -347,7 +354,7 @@ public class BudgetApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a new income to the list of incomes
+    // EFFECTS: adds a new expense to the list of expenses
     public void addNewExpense() {
         System.out.println("How much did you spend:");
         String amount = this.scanner.nextLine();
@@ -374,7 +381,7 @@ public class BudgetApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: displays total income
+    // EFFECTS: displays total expense unless expenses is empty
     public void displayTotalExpense(Expenses e) {
         if (e.getExpenses().isEmpty()) {
             System.out.println("Error: No expenses this month.");
@@ -417,7 +424,7 @@ public class BudgetApp {
         System.out.println("------------------------------------");
     }
 
-    // EFFECTS: checked whether inputted month is in acceptable set
+    // EFFECTS: checks whether inputted month is in acceptable set
     public void validMonth(String m, String invalidMessage) {
 
         while (!(MONTHS.contains(m.toLowerCase()))) {

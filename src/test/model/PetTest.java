@@ -96,7 +96,7 @@ public class PetTest {
         assertEquals(MAX_HEALTH, petTest.getHealth());
 
         // feed at max-FOOD
-        petTest.updateHealth((MAX_HEALTH * HEALTH_SCALE) - FOOD );
+        petTest.updateHealth((MAX_HEALTH * HEALTH_SCALE) - FOOD);
         petTest.feed();
         assertEquals(MAX_HEALTH, petTest.getHealth());
 
