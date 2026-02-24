@@ -21,11 +21,11 @@ import java.util.Set;
 public class BudgetApp {
 
     private static final Set<String> MONTHS = Set.of(
-        "january", "jan", "february", "feb", "march", "mar", 
-        "april", "apr", "may", "june", "jun",
-        "july", "jul", "august", "aug",
-        "september", "sept", "sep", "october", "oct",
-        "november", "nov", "december", "dec"
+            "january", "jan", "february", "feb", "march", "mar", 
+            "april", "apr", "may", "june", "jun",
+            "july", "jul", "august", "aug",
+            "september", "sept", "sep", "october", "oct",
+            "november", "nov", "december", "dec"
     );
 
     private Scanner scanner;
