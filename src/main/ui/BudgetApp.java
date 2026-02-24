@@ -14,10 +14,19 @@ package ui;
 import model.*;
 
 import java.util.Scanner;
+import java.util.Set;
 
 ////// a lot of this code is inspired by FlashCardReviewer (lab 4)
 
 public class BudgetApp {
+
+    private static final Set<String> MONTHS = Set.of(
+        "january", "jan", "february", "feb", "march", "mar", 
+        "april", "apr", "may", "june", "jun",
+        "july", "jul", "august", "aug",
+        "september", "sept", "sep", "october", "oct",
+        "november", "nov", "december", "dec"
+    );
 
     private Scanner scanner;
     private boolean isProgramRunning;
@@ -68,6 +77,9 @@ public class BudgetApp {
 
         System.out.println("\nWhat month is your pet responsible for?");
         String m = this.scanner.nextLine();
+
+        validMonth(m, "\nWhat month is your pet responsible for?");
+
         pet.setMonth(m);
 
         System.out.println("\nHello! I am " + n + "!");
@@ -257,8 +269,12 @@ public class BudgetApp {
     }
 
     public void editPetMonth() {
+
         System.out.println("\nWhat month would you like me to be responsible for?");
         String m = this.scanner.nextLine();
+
+        validMonth(m, "\nWhat month would you like me to be responsible for?");
+        
         pet.setMonth(m);
     }
 
@@ -284,6 +300,8 @@ public class BudgetApp {
         System.out.println("\nWhat month is this for:");
         String month = this.scanner.nextLine();
 
+        validMonth(month, "\nWhat month is this for:");
+
         Income income = new Income(a, month);
 
         this.incomes.add(income);
@@ -303,8 +321,11 @@ public class BudgetApp {
             System.out.println("Error: No incomes this month.");
             return;
         } else {
+
             System.out.println("Which month's income do you want?");
             String m = this.scanner.nextLine();
+
+            validMonth(m, "\nWhich month's income do you want?");
 
             System.out.println(this.incomes.totalIncomes(m));
             
@@ -335,6 +356,8 @@ public class BudgetApp {
         System.out.println("\nWhat month is this for:");
         String month = this.scanner.nextLine();
 
+        validMonth(month, "\nWhat month is this for:");
+        
         System.out.println("\nOn what did you spend:");
         String category = this.scanner.nextLine();
 
@@ -359,6 +382,8 @@ public class BudgetApp {
         } else {
             System.out.println("Which month's expense do you want?");
             String m = this.scanner.nextLine();
+
+            validMonth(m, "\nWhich month's expense do you want?");
 
             System.out.println(this.expenses.totalExpenses(m));
         }
@@ -390,6 +415,17 @@ public class BudgetApp {
     // EFFECTS: prints out a line of dashes to act as a divider
     private void printDivider() {
         System.out.println("------------------------------------");
+    }
+
+    // EFFECTS: checked whether inputted month is in acceptable set
+    public void validMonth(String m, String invalidMessage) {
+
+        while (!(MONTHS.contains(m.toLowerCase()))) {
+            System.out.println("Invalid Month. Please try again.");
+
+            System.out.println(invalidMessage);
+            m = this.scanner.nextLine();
+        }
     }
     
 }

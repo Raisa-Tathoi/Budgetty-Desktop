@@ -1,5 +1,7 @@
 package model;
 
+
+
 // has your phone pet, can feed pet (adds 20 to health score), 
 // pet has health scale that depends on (totalIncomes - totalExpenses(monthly))
 
