@@ -74,7 +74,7 @@ public class JsonReader {
     // EFFECTS: parses thingy from JSON object and adds it to workroom
     private void addIncome(Pet p, JSONObject jsonObject) {
         String month = jsonObject.getString("month");
-        int amount = Integer.valueOf(jsonObject.getString("amount"));
+        int amount = jsonObject.getInt("amount");
         Income income = new Income(amount, month);
         p.getIncomes().add(income);
     }
@@ -83,7 +83,7 @@ public class JsonReader {
     // EFFECTS: parses thingy from JSON object and adds it to workroom
     private void addExpense(Pet p, JSONObject jsonObject) {
         String month = jsonObject.getString("month");
-        int amount = Integer.valueOf(jsonObject.getString("amount"));
+        int amount = jsonObject.getInt("amount");
         String category = jsonObject.getString("category");
         Expense expense = new Expense(amount, month, category);
         p.getExpenses().add(expense);
