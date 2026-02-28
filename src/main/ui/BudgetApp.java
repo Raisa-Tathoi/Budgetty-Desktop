@@ -17,8 +17,11 @@ import model.*;
 import java.util.Scanner;
 import java.util.Set;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 ////// a lot of this code is inspired by FlashCardReviewer (lab 4)
 
+@ExcludeFromJacocoGeneratedReport
 public class BudgetApp {
 
     private static final Set<String> MONTHS = Set.of(

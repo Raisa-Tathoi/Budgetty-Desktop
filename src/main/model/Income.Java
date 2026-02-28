@@ -1,8 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // has income, with amount and month
 
-public class Income {
+public class Income implements Writable{
 
     private int amount;
     private String month;
@@ -27,6 +30,14 @@ public class Income {
 
     public void setMonth(String month) {
         this.month = month;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("amount", amount);
+        json.put("month", month);
+        return json;
     }
 
 }

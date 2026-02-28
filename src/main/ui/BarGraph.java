@@ -6,8 +6,11 @@ package ui;
 //import java.awt.*;
 import javax.swing.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 // Class Level Doc: creates the bar graph for the total income vs total expenses
 
+@ExcludeFromJacocoGeneratedReport
 public class BarGraph extends JPanel {
     
 }

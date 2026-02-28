@@ -1,11 +1,13 @@
 package model;
 
-
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 
 // has your screen pet, can feed pet (adds 2 to health score), 
 // pet has health scale that depends on balance, income and expenses for the month live inside pet
 
-public class Pet {
+public class Pet implements Writable{
 
     public static final int MAX_HEALTH = 100;
     public static final int MIN_HEALTH = -100;
@@ -102,6 +104,40 @@ public class Pet {
     }
     
     //potentially want to add a feedcount that that updates when size of incomes changes
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("month", month);
+        json.put("health", health);
+        json.put("lastSavings", lastSavings);
+        json.put("incomes", incomesToJson());
+        json.put("incomes", expensesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray incomesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Income i : incomes.getIncomes()) {
+            jsonArray.put(i.toJson());
+        }
+
+        return jsonArray;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray expensesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Expense e : expenses.getExpenses()) {
+            jsonArray.put(e.toJson());
+        }
+
+        return jsonArray;
+    }
 
 }
 
