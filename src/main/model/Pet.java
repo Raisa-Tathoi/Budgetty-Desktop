@@ -7,7 +7,7 @@ import persistence.Writable;
 // has your screen pet, can feed pet (adds 2 to health score), 
 // pet has health scale that depends on balance, income and expenses for the month live inside pet
 
-public class Pet implements Writable{
+public class Pet implements Writable {
 
     public static final int MAX_HEALTH = 100;
     public static final int MIN_HEALTH = -100;

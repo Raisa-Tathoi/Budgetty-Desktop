@@ -13,7 +13,11 @@ package ui;
 // they do not get calculated in balance unless u change the pet month
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -32,6 +36,8 @@ public class BudgetApp {
             "november", "nov", "december", "dec"
     );
 
+    private static final String JSON_STORE = "./data/pet.json";
+
     private Scanner scanner;
     private boolean isProgramRunning;
 
@@ -39,9 +45,15 @@ public class BudgetApp {
     private Expenses expenses;
     private Pet pet;
 
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     // EFFECTS: creates an instance of the BudgetTracker console ui application
     public BudgetApp() {
         init();
+
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
 
         printDivider();
         System.out.println("Welcome to the Budget Tracking app!");
@@ -101,6 +113,9 @@ public class BudgetApp {
         System.out.println("i: Income Menu");        
         System.out.println("p: Pet Menu");
 
+        System.out.println("s: Save Progress");
+        System.out.println("l: Load Progress");
+
         System.out.println("q: Exit the application");
         printDivider();
     }
@@ -128,6 +143,12 @@ public class BudgetApp {
                 String i = this.scanner.nextLine();
                 processPetMenuCommands(i);
                 break;
+
+            case "s":
+                savePet();
+
+            case "l":
+                loadPet();
             
             case "q":
                 quitApplication();
@@ -137,6 +158,29 @@ public class BudgetApp {
                 System.out.println("Invalid option inputted. Please try again.");
         }
         printDivider();
+    }
+
+    // EFFECTS: saves the pet to file
+    private void savePet() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(pet);
+            jsonWriter.close();
+            System.out.println("Saved " + pet.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads pet from file
+    private void loadPet() {
+        try {
+            pet = jsonReader.read();
+            System.out.println("Loaded " + pet.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 
     //EFFECTS: displays income menus

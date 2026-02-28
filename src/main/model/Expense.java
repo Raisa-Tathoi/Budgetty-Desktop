@@ -5,7 +5,7 @@ import persistence.Writable;
 
 // Expense with amount, month and category
 
-public class Expense implements Writable{
+public class Expense implements Writable {
 
     private int amount;
     private String month;
