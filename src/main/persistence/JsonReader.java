@@ -49,7 +49,24 @@ public class JsonReader {
         addExpenses(p, jsonObject);
         return p;
     }
+/* 
+    // MODIFIES: wr
+    // EFFECTS: parses thingies from JSON object and adds them to workroom
+    private void addMultiIncomes(Pet p, JSONObject jsonObject) {
+        Incomes incomes = jsonObject.get("incomes");
+        p.incomes = incomes;
+    }
 
+    // MODIFIES: wr
+    // EFFECTS: parses thingies from JSON object and adds them to workroom
+    private void addMultiExpenses(Pet p, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("incomes");
+        for (Object json : jsonArray) {
+            JSONObject nextIncome = (JSONObject) json;
+            addExpenses(p, nextIncome);
+        }
+    }
+  */
     // MODIFIES: wr
     // EFFECTS: parses thingies from JSON object and adds them to workroom
     private void addIncomes(Pet p, JSONObject jsonObject) {

@@ -118,25 +118,20 @@ public class Pet implements Writable {
     }
 
     // EFFECTS: returns things in this workroom as a JSON array
-    private JSONArray incomesToJson() {
-        JSONArray jsonArray = new JSONArray();
-
-        for (Income i : incomes.getIncomes()) {
-            jsonArray.put(i.toJson());
-        }
-
-        return jsonArray;
+    private JSONObject incomesToJson() {
+        return incomes.toJson();
     }
 
     // EFFECTS: returns things in this workroom as a JSON array
-    private JSONArray expensesToJson() {
-        JSONArray jsonArray = new JSONArray();
+    private JSONObject expensesToJson() {
 
-        for (Expense e : expenses.getExpenses()) {
-            jsonArray.put(e.toJson());
-        }
+        return expenses.toJson();
 
-        return jsonArray;
+
+
+        
+
+        
     }
 
 }

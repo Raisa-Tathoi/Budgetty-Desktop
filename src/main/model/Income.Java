@@ -35,6 +35,7 @@ public class Income implements Writable{
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        
         json.put("amount", amount);
         json.put("month", month);
         return json;

@@ -3,9 +3,14 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // list of expenses and operations on list
 
-public class Expenses {
+public class Expenses implements Writable {
 
     private List<Expense> expenses;
 
@@ -52,4 +57,27 @@ public class Expenses {
         } 
         return totalExpense;
     }
+
+    @Override
+    public JSONObject toJson() {
+
+        JSONObject json = new JSONObject();
+        json.put("expenses", expenseToJson());        
+
+                
+        return json;
+ 
+}
+
+    public JSONArray expenseToJson() {
+
+        JSONArray jsonArray = new JSONArray();
+
+        for (Expense e : expenses) {
+            jsonArray.put(e.toJson());
+        }
+      
+        return jsonArray;
+    }
+
 }

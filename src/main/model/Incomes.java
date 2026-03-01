@@ -3,8 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 // list of incomes and operations on list
-public class Incomes {
+public class Incomes implements Writable {
 
     private List<Income> incomes;
 
@@ -35,6 +39,28 @@ public class Incomes {
         } 
         return totalIncome;
 
+    }
+
+    @Override
+    public JSONObject toJson() {
+
+        JSONObject json = new JSONObject();
+        json.put("incomes", incomeToJson());        
+
+                
+        return json;
+ 
+}
+
+    public JSONArray incomeToJson() {
+
+        JSONArray jsonArray = new JSONArray();
+
+        for (Income i : incomes) {
+            jsonArray.put(i.toJson());
+        }
+      
+        return jsonArray;
     }
 
 }
