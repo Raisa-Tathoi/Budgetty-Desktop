@@ -42,6 +42,8 @@ public class Expense implements Writable {
         this.category = category;
     }
 
+    // MODIFIES: json file
+    // EFFECTS: writes expense to JSON
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -52,6 +54,7 @@ public class Expense implements Writable {
         return json;
     }
 
+    // EFFECTS: strings month, category and ammount together
     @Override
     public String toString() {
         return month + ": " + category + " | " + amount;

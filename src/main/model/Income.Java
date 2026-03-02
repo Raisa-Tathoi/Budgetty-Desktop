@@ -32,6 +32,8 @@ public class Income implements Writable {
         this.month = month;
     }
 
+    // MODIFIES: json file
+    // EFFECTS: writes income to JSON
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -41,6 +43,7 @@ public class Income implements Writable {
         return json;
     }
 
+    // EFFECTS: strings month and amount together
     @Override
     public String toString() {
         return month + ": " + amount;

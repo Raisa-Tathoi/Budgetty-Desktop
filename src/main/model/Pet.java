@@ -102,9 +102,9 @@ public class Pet implements Writable {
 
         return savings;        
     }
-    
-    //potentially want to add a feedcount that that updates when size of incomes changes
 
+    //MODIFIES: json file
+    //EFFECTS: writes Pet to JSON
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -124,15 +124,10 @@ public class Pet implements Writable {
 
     // EFFECTS: returns things in this workroom as a JSON array
     private JSONObject expensesToJson() {
-
-        return expenses.toJson();
-
-
-
-        
-
-        
+        return expenses.toJson();        
     }
+
+    //potentially want to add a feedcount that that updates when size of incomes changes
 
 }
 

@@ -17,6 +17,8 @@ public class Incomes implements Writable {
         incomes = new ArrayList<Income>();
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds an income to list of incomes
     public void add(Income income) {
         incomes.add(income);
     }
@@ -41,6 +43,8 @@ public class Incomes implements Writable {
 
     }
 
+    // MODIFIES: json file
+    // EFFECTS: writes incomes to JSON
     @Override
     public JSONObject toJson() {
 
@@ -52,6 +56,7 @@ public class Incomes implements Writable {
  
     }
 
+    // EFFECTS: returns income in pet's incomes as a JSON array
     public JSONArray incomeToJson() {
 
         JSONArray jsonArray = new JSONArray();

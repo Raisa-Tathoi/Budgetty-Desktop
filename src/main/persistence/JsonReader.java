@@ -1,5 +1,7 @@
 package persistence;
 
+// All persistence code is modelled after the Sample Application provided in Phase 2 instructions
+
 import model.*;
 
 import java.io.IOException;
@@ -12,7 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
-// Represents a reader that reads workroom from JSON data stored in file
+// Represents a reader that reads pet from JSON data stored in file
 public class JsonReader {
     private String source;
 
@@ -21,7 +23,7 @@ public class JsonReader {
         this.source = source;
     }
 
-    // EFFECTS: reads workroom from file and returns it;
+    // EFFECTS: reads pet from file and returns it;
     // throws IOException if an error occurs reading data from file
     public Pet read() throws IOException {
         String jsonData = readFile(source);
@@ -40,7 +42,7 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
-    // EFFECTS: parses workroom from JSON object and returns it
+    // EFFECTS: parses pet from JSON object and returns it
     private Pet parsePet(JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         String month = jsonObject.getString("month");
@@ -50,8 +52,8 @@ public class JsonReader {
         return p;
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
+    // MODIFIES: pet
+    // EFFECTS: parses incomes from JSON object and adds them to pet
     private void addIncomes(Pet p, JSONObject jsonObject) {
         JSONObject incomes = jsonObject.getJSONObject("incomes");
         JSONArray jsonArray = incomes.getJSONArray("income");
@@ -61,8 +63,8 @@ public class JsonReader {
         }
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
+    // MODIFIES: pet
+    // EFFECTS: parses expenses from JSON object and adds them to pet
     private void addExpenses(Pet p, JSONObject jsonObject) {
         JSONObject expenses = jsonObject.getJSONObject("expenses");
         JSONArray jsonArray = expenses.getJSONArray("expense");
@@ -72,8 +74,8 @@ public class JsonReader {
         }
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingy from JSON object and adds it to workroom
+    // MODIFIES: pet
+    // EFFECTS: parses income from JSON object and adds it to pet
     private void addIncome(Pet p, JSONObject jsonObject) {
         String month = jsonObject.getString("month");
         int amount = jsonObject.getInt("amount");
@@ -81,8 +83,8 @@ public class JsonReader {
         p.getIncomes().add(income);
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingy from JSON object and adds it to workroom
+    // MODIFIES: pet
+    // EFFECTS: parses expense from JSON object and adds it to pet
     private void addExpense(Pet p, JSONObject jsonObject) {
         String month = jsonObject.getString("month");
         int amount = jsonObject.getInt("amount");

@@ -58,6 +58,8 @@ public class Expenses implements Writable {
         return totalExpense;
     }
 
+    // MODIFIES: json file
+    // EFFECTS: writes expenses to JSON
     @Override
     public JSONObject toJson() {
 
@@ -69,6 +71,7 @@ public class Expenses implements Writable {
  
     }
 
+    // EFFECTS: returns expense in pet's expenses as a JSON array
     public JSONArray expenseToJson() {
 
         JSONArray jsonArray = new JSONArray();

@@ -67,6 +67,8 @@ public class BudgetApp {
         }
     }
 
+    // EFFECTS: asks user if they wish to load progress, if so, loads progress
+    //          otherwise runs customize pet
     public void loadProgress() {
 
         System.out.println("Would you like to load your progress?");
