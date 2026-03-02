@@ -131,9 +131,9 @@ public class BudgetApp {
         System.out.println("i: Income Menu");        
         System.out.println("p: Pet Menu");
 
-        System.out.println("s: Save Progress");
+        System.out.println("s: Save Progress & Quit");
 
-        System.out.println("q: Exit the application");
+        System.out.println("q: Exit the application (Warning: You will lose your progress)");
         printDivider();
     }
 
@@ -163,7 +163,7 @@ public class BudgetApp {
 
             case "s":
                 savePet();
-
+                quitApplication();
             
             case "q":
                 quitApplication();

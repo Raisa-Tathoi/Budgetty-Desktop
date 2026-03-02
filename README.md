@@ -9,7 +9,7 @@ Input:
 Income 
 Expenses (drop down to pick on what)
 
-Output: screen divided in three (add income/expense; graphics showing two things: a bar graph comparing money in & money out, a pie chart showing what category expenses are going into, and a pet/plant whose health/happiness/prosperity depends on how the (income-expense) is going, can feed pet at any state: however, depending on if ur savings is in neg u give it rotten (then it throws up) or good food.
+Output: screen divided in three -- add income/expense; graphics showing two things: a bar graph comparing money in & money out, a pie chart showing what category expenses are going into, and a pet/plant whose health/happiness/prosperity depends on how the (income-expense) is going, can feed pet at any state: however, depending on if ur savings is in neg u give it rotten (then it throws up) or good food.
 
 - Who will use it?
 Students, people who need to visualize their expenses better
@@ -22,14 +22,16 @@ Like a pet whose state depended on our month savings!!
 
 
 ## User Stories
-- As a user, I want to be able to add an income (amount) to a list of incomes
-- As a user, I want to be able to add an expense to a list of expenses and specify the category of the expense (ie food, entertainment, etc)
+- As a user, I want to be able to add an income to a list of incomes with specific month
+- As a user, I want to be able to add an expense to a list of expenses, specify the category of the expense and month
+- As a user, I want to be able to view my total income/expense for a specific month
+- As a user, I want to be able to view my full list of incomes/expenses
 - As a user, I want to be able to view a pie chart of the categories of my expenses and a list of my expenses for the month.
-- As a user, I want to be able to have a bar graph visualizating my income vs expense for the month.
+- As a user, I want to be able to have a bar graph visualizating my total income vs total expense for the month.
 - As a user, I want to have a screen pet whose well-being reflects my savings for the month.
 - As a user, I want to be able to feed my pet food to increase it's well-being 
-- As a user, when I try to quit the application, I want to be reminded to save my progress (pet, expenses & income) and have the option to do so or not
-- As a user, I want to have the option to restart from my previous progress or start new when I open the application
+- As a user, I want to have the option to save my progress & quit or just quit my application in the main menu
+- As a user, I want to have the option to load my previous progress when I start the application
 
 
 
