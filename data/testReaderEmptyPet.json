@@ -1,6 +1,10 @@
 {
-    "incomes": [] ,
-    "expenses": [] ,
+    "incomes": {
+        "income": []
+    },
+    "expenses": {
+        "expense": []
+    },
     "lastSavings": 0,
     "month": "",
     "name": "", 
