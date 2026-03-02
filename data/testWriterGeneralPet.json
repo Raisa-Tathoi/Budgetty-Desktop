@@ -1,11 +1,15 @@
 {
-    "incomes": {"expenses": [{
-        "amount": 10,
-        "month": "May",
-        "category": "Food"
+    "incomes": {"income": [{
+        "amount": 2000,
+        "month": "May"
     }]},
     "lastSavings": 0,
     "month": "May",
     "name": "Bob",
-    "health": 0
+    "health": 0,
+    "expenses": {"expense": [{
+        "amount": 10,
+        "month": "May",
+        "category": "Food"
+    }]}
 }

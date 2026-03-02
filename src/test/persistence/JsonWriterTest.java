@@ -79,7 +79,7 @@ class JsonWriterTest extends JsonTest {
             assertEquals(1, incomes.getIncomes().size());
             checkIncome(2000, "May", incomes.getIncomes().get(0));
             Expenses expenses = p.getExpenses();
-            assertEquals(2, expenses.getExpenses().size());
+            assertEquals(1, expenses.getExpenses().size());
             checkExpense(10, "May", "Food", expenses.getExpenses().get(0));
 
         } catch (IOException e) {

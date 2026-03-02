@@ -113,7 +113,7 @@ public class Pet implements Writable {
         json.put("health", health);
         json.put("lastSavings", lastSavings);
         json.put("incomes", incomesToJson());
-        json.put("incomes", expensesToJson());
+        json.put("expenses", expensesToJson());
         return json;
     }
 

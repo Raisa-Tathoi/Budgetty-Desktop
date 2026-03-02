@@ -49,28 +49,12 @@ public class JsonReader {
         addExpenses(p, jsonObject);
         return p;
     }
-/* 
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
-    private void addMultiIncomes(Pet p, JSONObject jsonObject) {
-        Incomes incomes = jsonObject.get("incomes");
-        p.incomes = incomes;
-    }
 
     // MODIFIES: wr
     // EFFECTS: parses thingies from JSON object and adds them to workroom
-    private void addMultiExpenses(Pet p, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("incomes");
-        for (Object json : jsonArray) {
-            JSONObject nextIncome = (JSONObject) json;
-            addExpenses(p, nextIncome);
-        }
-    }
-  */
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
     private void addIncomes(Pet p, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("incomes");
+        JSONObject incomes = jsonObject.getJSONObject("incomes");
+        JSONArray jsonArray = incomes.getJSONArray("income");
         for (Object json : jsonArray) {
             JSONObject nextIncome = (JSONObject) json;
             addIncome(p, nextIncome);
@@ -80,7 +64,8 @@ public class JsonReader {
     // MODIFIES: wr
     // EFFECTS: parses thingies from JSON object and adds them to workroom
     private void addExpenses(Pet p, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("expenses");
+        JSONObject expenses = jsonObject.getJSONObject("expenses");
+        JSONArray jsonArray = expenses.getJSONArray("expense");
         for (Object json : jsonArray) {
             JSONObject nextExpense = (JSONObject) json;
             addExpense(p, nextExpense);

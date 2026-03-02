@@ -62,7 +62,7 @@ public class Expenses implements Writable {
     public JSONObject toJson() {
 
         JSONObject json = new JSONObject();
-        json.put("expenses", expenseToJson());        
+        json.put("expense", expenseToJson());        
 
                 
         return json;

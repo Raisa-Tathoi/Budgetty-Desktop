@@ -45,7 +45,7 @@ public class Incomes implements Writable {
     public JSONObject toJson() {
 
         JSONObject json = new JSONObject();
-        json.put("incomes", incomeToJson());        
+        json.put("income", incomeToJson());        
 
                 
         return json;

@@ -1,7 +1,8 @@
 {
-    "incomes": {"expenses": []},
+    "incomes": {"income": []},
     "lastSavings": 0,
     "month": "",
     "name": "",
-    "health": 0
+    "health": 0,
+    "expenses": {"expense": []}
 }
