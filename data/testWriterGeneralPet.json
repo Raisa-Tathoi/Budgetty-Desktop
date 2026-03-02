@@ -1,0 +1,11 @@
+{
+    "incomes": {"expenses": [{
+        "amount": 10,
+        "month": "May",
+        "category": "Food"
+    }]},
+    "lastSavings": 0,
+    "month": "May",
+    "name": "Bob",
+    "health": 0
+}

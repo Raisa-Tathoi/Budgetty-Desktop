@@ -1,4 +1,4 @@
-/* package persistence;
+package persistence;
 
 import model.*;
 import org.junit.jupiter.api.Test;
@@ -16,6 +16,12 @@ class JsonWriterTest extends JsonTest {
     //write data to a file and then use the reader to read it back in and check that we
     //read in a copy of what was written out.
 
+    public static final int MAX_HEALTH = 100;
+    public static final int MIN_HEALTH = -100;
+    public static final int FOOD = 2;
+    public static final int BASE_HEALTH = 0;
+    public static final int HEALTH_SCALE = 10;
+
     @Test
     void testWriterInvalidFile() {
         try {
@@ -30,16 +36,20 @@ class JsonWriterTest extends JsonTest {
     @Test
     void testWriterEmptyWorkroom() {
         try {
-            WorkRoom wr = new WorkRoom("My work room");
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyWorkroom.json");
+            Pet p = new Pet("","");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyPet.json");
             writer.open();
-            writer.write(wr);
+            writer.write(p);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterEmptyWorkroom.json");
-            wr = reader.read();
-            assertEquals("My work room", wr.getName());
-            assertEquals(0, wr.numThingies());
+            JsonReader reader = new JsonReader("./data/testWriterEmptyPet.json");
+            p = reader.read();
+            assertTrue(p.getName().isEmpty());
+            assertEquals(BASE_HEALTH, p.getHealth());
+            assertTrue(p.getIncomes().getIncomes().isEmpty());
+            assertTrue(p.getExpenses().getExpenses().isEmpty());
+            assertTrue(p.getMonth().isEmpty());
+
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
@@ -49,23 +59,31 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralWorkroom() {
         try {
             Pet p = new Pet("Bob", "May");
-            wr.addThingy(new Thingy("saw", Category.METALWORK));
-            wr.addThingy(new Thingy("needle", Category.STITCHING));
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralWorkroom.json");
+
+            Income income = new Income(2000, "May");
+            Expense expense = new Expense(10, "May", "Food");
+
+            p.getIncomes().add(income);
+            p.getExpenses().add(expense);
+            
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralPet.json");
             writer.open();
-            writer.write(wr);
+            writer.write(p);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterGeneralWorkroom.json");
-            wr = reader.read();
-            assertEquals("My work room", wr.getName());
-            List<Thingy> thingies = wr.getThingies();
-            assertEquals(2, thingies.size());
-            checkThingy("saw", Category.METALWORK, thingies.get(0));
-            checkThingy("needle", Category.STITCHING, thingies.get(1));
+            JsonReader reader = new JsonReader("./data/testWriterGeneralPet.json");
+            p = reader.read();
+            assertEquals("Bob", p.getName());
+            assertEquals("May", p.getMonth());
+            Incomes incomes = p.getIncomes();
+            assertEquals(1, incomes.getIncomes().size());
+            checkIncome(2000, "May", incomes.getIncomes().get(0));
+            Expenses expenses = p.getExpenses();
+            assertEquals(2, expenses.getExpenses().size());
+            checkExpense(10, "May", "Food", expenses.getExpenses().get(0));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
     }
-} */
+} 
