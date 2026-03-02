@@ -1,0 +1,27 @@
+{
+    "incomes": [{
+        "amount": 200,
+        "month": "May"
+    },
+    {
+        "amount": 300,
+        "month": "May"
+    }],
+    
+    "expenses": [{
+        "amount": 10,
+        "month": "May",
+        "category": "Food"
+    },
+    {
+        "amount": 30,
+        "month": "May",
+        "category": "Grocery"
+    }],
+
+    "lastSavings": 200,
+    "month": "May",
+    "name": "Bob", 
+    "health": 20
+}
+

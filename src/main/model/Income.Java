@@ -41,4 +41,9 @@ public class Income implements Writable{
         return json;
     }
 
+    @Override
+    public String toString() {
+        return month + ": " + amount;
+}
+
 }
