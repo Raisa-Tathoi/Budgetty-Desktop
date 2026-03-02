@@ -52,10 +52,12 @@ class JsonReaderTest extends JsonTest {
             Pet p = reader.read();
             assertEquals("Bob", p.getName());
             assertEquals("May", p.getMonth());
+
             Incomes incomes = p.getIncomes();
             assertEquals(2, incomes.getIncomes().size());
             checkIncome(200, "May", incomes.getIncomes().get(0));
             checkIncome(300, "May", incomes.getIncomes().get(1));
+            
             Expenses expenses = p.getExpenses();
             assertEquals(2, expenses.getExpenses().size());
             checkExpense(10, "May", "Food", expenses.getExpenses().get(0));
