@@ -50,7 +50,7 @@ public class Incomes implements Writable {
                 
         return json;
  
-}
+    }
 
     public JSONArray incomeToJson() {
 

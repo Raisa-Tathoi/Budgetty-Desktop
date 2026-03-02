@@ -67,7 +67,7 @@ public class Expenses implements Writable {
                 
         return json;
  
-}
+    }
 
     public JSONArray expenseToJson() {
 

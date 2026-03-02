@@ -18,6 +18,7 @@ import persistence.JsonWriter;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+
 import java.util.Scanner;
 import java.util.Set;
 
@@ -59,11 +60,28 @@ public class BudgetApp {
         System.out.println("Welcome to the Budget Tracking app!");
         printDivider();
 
-        customizePet();
+        loadProgress();
 
         while (this.isProgramRunning) {
             handleMenu();
         }
+    }
+
+    public void loadProgress() {
+
+        System.out.println("Would you like to load your progress?");
+        System.out.println("Y: Yes");
+        System.out.println("N: No");
+        System.out.println("Input Y or N: ");
+
+        String answer = this.scanner.nextLine();
+        
+        if (answer.equalsIgnoreCase("y")) {
+            loadPet();
+        } else {
+            customizePet();
+        }
+
     }
 
     // MODIFIES: this
@@ -114,7 +132,6 @@ public class BudgetApp {
         System.out.println("p: Pet Menu");
 
         System.out.println("s: Save Progress");
-        System.out.println("l: Load Progress");
 
         System.out.println("q: Exit the application");
         printDivider();
@@ -147,8 +164,6 @@ public class BudgetApp {
             case "s":
                 savePet();
 
-            case "l":
-                loadPet();
             
             case "q":
                 quitApplication();

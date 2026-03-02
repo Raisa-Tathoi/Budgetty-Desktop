@@ -5,7 +5,7 @@ import persistence.Writable;
 
 // has income, with amount and month
 
-public class Income implements Writable{
+public class Income implements Writable {
 
     private int amount;
     private String month;
@@ -44,6 +44,6 @@ public class Income implements Writable{
     @Override
     public String toString() {
         return month + ": " + amount;
-}
+    }
 
 }

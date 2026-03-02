@@ -55,6 +55,6 @@ public class Expense implements Writable {
     @Override
     public String toString() {
         return month + ": " + category + " | " + amount;
-}
+    }
 
 }
