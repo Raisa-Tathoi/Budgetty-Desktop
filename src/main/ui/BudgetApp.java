@@ -194,6 +194,8 @@ public class BudgetApp {
     private void loadPet() {
         try {
             pet = jsonReader.read();
+            this.incomes = pet.getIncomes();
+            this.expenses = pet.getExpenses();
             System.out.println("Loaded " + pet.getName() + " from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
