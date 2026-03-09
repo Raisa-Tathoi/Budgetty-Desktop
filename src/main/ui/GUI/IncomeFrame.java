@@ -17,6 +17,8 @@ public class IncomeFrame extends JFrame implements ActionListener{
     private JButton addIncomeButton;
     private JTable incomeTable;
     private JLabel totalIncomeLabel;
+    private JComboBox<String> monthFilter;
+    private JPanel topPanel;
 
     // creates new income frame
     public IncomeFrame(Pet pet) {
@@ -39,11 +41,17 @@ public class IncomeFrame extends JFrame implements ActionListener{
         viewIncomePanel.setPreferredSize(new Dimension(200, 450));
         viewIncomePanel.setLayout(new BorderLayout());
         add(viewIncomePanel);
+        addTopPanel();
         addIncomeButton();
         viewAllIncome();
         totalIncomeLabel();
         
 
+    }
+
+    //effects: creates a top panel that has the add button and filter button
+    public void addTopPanel() {
+        
     }
 
     //effects: renders view income
