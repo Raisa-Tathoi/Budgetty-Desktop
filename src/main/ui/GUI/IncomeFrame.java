@@ -1,10 +1,13 @@
 package ui.GUI;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.*;
 import model.*;
 
-public class IncomeFrame extends JFrame {
+public class IncomeFrame extends JFrame implements ActionListener{
 
     private JPanel addIncomePanel;
     private JPanel viewIncomePanel;
@@ -18,14 +21,14 @@ public class IncomeFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new FlowLayout());
 
-        addIncomePanel();
         viewIncomePanel();
+        barGraphPanel();
 
         setVisible(true);
     }
 
     //effects: renders addIncome
-    public void addIncomePanel() {
+    public void viewIncomePanel() {
         addIncomePanel = new JPanel();
         addIncomePanel.setBackground(Color.pink);
         addIncomePanel.setPreferredSize(new Dimension(200, 450));
@@ -33,7 +36,7 @@ public class IncomeFrame extends JFrame {
     }
 
     //effects: renders view income
-    public void viewIncomePanel() {
+    public void barGraphPanel() {
 
         viewIncomePanel = new JPanel();
         viewIncomePanel.setBackground(Color.pink);
@@ -42,7 +45,33 @@ public class IncomeFrame extends JFrame {
 
     }
 
+    //Effects: creates a button with actionlistener call to add income
+    public void addIncomeButton() {
+
+    }
+
+    //effects: pop-up dialogue box to addIncome, asking for month and amount
+    public void addIncome() {
+
+    }
+
+    //effects: adds newly added income to viewAllIncomes()
+    public void refreshIncome() {
+
+    }
+
+    // effects: lists all income with amount and month
+    public void viewAllIncome() {
+
+    }
+
     
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        //
+    }
+
     
     
 }
