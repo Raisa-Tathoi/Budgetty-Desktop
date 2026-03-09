@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 import model.*;
 
@@ -19,12 +20,13 @@ public class IncomeFrame extends JFrame implements ActionListener{
     private JLabel totalIncomeLabel;
     private JComboBox<String> monthFilter;
     private JPanel topPanel;
+    private TableRowSorter<DefaultTableModel> sorter;
 
     // creates new income frame
     public IncomeFrame(Pet pet) {
         this.pet = pet;
         setTitle("Income");
-        setSize(500, 500);
+        setSize(700, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new GridLayout(1, 2, 10, 0));
 
@@ -38,7 +40,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
     public void viewIncomePanel() {
         viewIncomePanel = new JPanel();
         viewIncomePanel.setBackground(Color.pink);
-        viewIncomePanel.setPreferredSize(new Dimension(200, 450));
+        viewIncomePanel.setPreferredSize(new Dimension(370, 450));
         viewIncomePanel.setLayout(new BorderLayout());
         add(viewIncomePanel);
         addTopPanel();
@@ -59,17 +61,29 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
     //effects: creates a filter button that filters using month
     public void createFilter() {
-        
+        String[] months = {
+            "All", "Jan", "Feb", "Mar", "Apr",
+            "May", "Jun", "Jul", "Aug",
+            "Sep", "Oct", "Nov", "Dec"
+        };
+
+        monthFilter = new JComboBox<>(months);
+
+        monthFilter.addActionListener(e -> filterTable());
+
+        topPanel.add(new JLabel("Filter:"));
+        topPanel.add(monthFilter);
     }
 
-    //effects: renders view income
-    public void barGraphPanel() {
+    //effects: filter table using selected month
+    public void filterTable() {
+        String selectedMonth = (String) monthFilter.getSelectedItem();
 
-        barGraphPanel = new JPanel();
-        barGraphPanel.setBackground(Color.pink);
-        barGraphPanel.setPreferredSize(new Dimension(200, 450));
-        add(barGraphPanel);
-
+        if (selectedMonth.equalsIgnoreCase("All")) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)^" + selectedMonth, 0));
+        }
     }
 
     //Effects: creates a button with actionlistener call to add income
@@ -86,8 +100,10 @@ public class IncomeFrame extends JFrame implements ActionListener{
         int amount = Integer.parseInt(amountStr);
 
         String month = JOptionPane.showInputDialog("Enter month:");
+        String lowerMonth = month.toLowerCase();
+        String formattedMonth = lowerMonth.substring(0,1).toUpperCase() + lowerMonth.substring(1);
 
-        Income income = new Income(amount, month);
+        Income income = new Income(amount, formattedMonth);
         pet.getIncomes().add(income);
 
         refreshIncome();
@@ -129,6 +145,9 @@ public class IncomeFrame extends JFrame implements ActionListener{
         DefaultTableModel model = new DefaultTableModel(columns,0);
         incomeTable = new JTable(model);
 
+        sorter = new TableRowSorter<>(model);
+        incomeTable.setRowSorter(sorter);
+
         JScrollPane scroll = new JScrollPane(incomeTable);
 
         viewIncomePanel.add(scroll, BorderLayout.CENTER);
@@ -140,6 +159,16 @@ public class IncomeFrame extends JFrame implements ActionListener{
         totalIncomeLabel = new JLabel("Total Income for " + month + ": " + pet.getIncomes().totalIncomes(month));
         totalIncomeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         viewIncomePanel.add(totalIncomeLabel, BorderLayout.SOUTH);
+
+    }
+
+    //effects: renders view income
+    public void barGraphPanel() {
+
+        barGraphPanel = new JPanel();
+        barGraphPanel.setBackground(Color.pink);
+        barGraphPanel.setPreferredSize(new Dimension(275, 450));
+        add(barGraphPanel);
 
     }
 
