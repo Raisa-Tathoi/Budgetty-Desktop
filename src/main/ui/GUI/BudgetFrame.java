@@ -14,6 +14,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     private Pet pet;
     private JPanel panel;
+    private JLabel balanceLabel;
     
 
     // Constructs main window
@@ -47,11 +48,26 @@ public class BudgetFrame extends JFrame implements ActionListener {
         
         add(label, BorderLayout.NORTH);
 
-        JLabel balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
+        balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
         balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(balanceLabel);
+        updateBalanceButton();
 
         add(panel, BorderLayout.CENTER);
+    }
+
+    //effects: updates balance
+    public void updateBalance() {
+        balanceLabel.setText("Balance for " + pet.getMonth() + ": " + pet.balance());
+    }
+
+    //effects: creates refresh balance button
+    public void updateBalanceButton() {
+        JButton updateBalanceButton = new JButton("Refresh Balance");
+        updateBalanceButton.addActionListener(e -> updateBalance());
+        updateBalanceButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(updateBalanceButton);
+
     }
 
     // EFFECTS: renders pet image

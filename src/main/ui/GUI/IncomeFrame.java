@@ -82,7 +82,12 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
     //effects: updates total income once new income is added
     public void updateTotalIncome() {
-        
+        String month = pet.getMonth();
+
+        totalIncomeLabel.setText(
+            "Total Income for " + month + ": " +
+            pet.getIncomes().totalIncomes(month)
+        );
     }
 
     //effects: adds newly added income to viewAllIncomes()
