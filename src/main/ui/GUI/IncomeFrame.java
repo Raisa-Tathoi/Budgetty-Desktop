@@ -16,6 +16,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
     private Pet pet;
     private JButton addIncomeButton;
     private JTable incomeTable;
+    private JLabel totalIncomeLabel;
 
     // creates new income frame
     public IncomeFrame(Pet pet) {
@@ -40,6 +41,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
         add(viewIncomePanel);
         addIncomeButton();
         viewAllIncome();
+        totalIncomeLabel();
         
 
     }
@@ -73,8 +75,14 @@ public class IncomeFrame extends JFrame implements ActionListener{
         pet.getIncomes().add(income);
 
         refreshIncome();
+        updateTotalIncome();
 
         JOptionPane.showMessageDialog(this, "Income added!");
+    }
+
+    //effects: updates total income once new income is added
+    public void updateTotalIncome() {
+        
     }
 
     //effects: adds newly added income to viewAllIncomes()
@@ -94,7 +102,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
     // effects: lists all income with amount and month
     public void viewAllIncome() {
-        // table
+
         String[] columns = {"Month", "Amount"};
 
         DefaultTableModel model = new DefaultTableModel(columns,0);
@@ -103,6 +111,14 @@ public class IncomeFrame extends JFrame implements ActionListener{
         JScrollPane scroll = new JScrollPane(incomeTable);
 
         viewIncomePanel.add(scroll, BorderLayout.CENTER);
+
+    }
+
+    public void totalIncomeLabel() {
+        String month = pet.getMonth();
+        totalIncomeLabel = new JLabel("Total Income for " + month + ": " + pet.getIncomes().totalIncomes(month));
+        totalIncomeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        viewIncomePanel.add(totalIncomeLabel, BorderLayout.SOUTH);
 
     }
 
