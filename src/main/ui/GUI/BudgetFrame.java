@@ -11,7 +11,7 @@ import ui.console.BudgetApp;
 public class BudgetFrame extends JFrame {
 
     private Pet pet;
-    private JLabel balanceLabel;
+    private JPanel panel;
     
 
     // Constructs main window
@@ -26,14 +26,15 @@ public class BudgetFrame extends JFrame {
         setLayout(new BorderLayout());
         centreOnScreen();
 
-        JPanel panel = new JPanel();
+        panel = new JPanel();
+        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
 
         JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
         label.setFont(new Font("Arial", Font.BOLD, 20));
         
         add(label, BorderLayout.NORTH);
 
-        balanceLabel = new JLabel("Balance: " + pet.balance());
+        JLabel balanceLabel = new JLabel("Balance: " + pet.balance());
         panel.add(balanceLabel, BorderLayout.NORTH);
 
         JButton incomeButton = new JButton("Income");
@@ -44,16 +45,10 @@ public class BudgetFrame extends JFrame {
         panel.add(expenseButton);
         panel.add(petButton);
 
+        renderPet();
+
         add(panel, BorderLayout.CENTER);
-
-        ImageIcon icon = new ImageIcon("images/cat.png");
-        Image img = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
-        ImageIcon scaledIcon = new ImageIcon(img);
-
-        JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
-
-        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
-        panel.add(imageLabel, BorderLayout.CENTER);
+        
 
         setVisible(true);
 
@@ -62,7 +57,13 @@ public class BudgetFrame extends JFrame {
 
     // EFFECTS: renders pet image
     public void renderPet() {
-        
+
+        ImageIcon icon = new ImageIcon("images/cat.png");
+        Image img = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
+        ImageIcon scaledIcon = new ImageIcon(img);
+
+        JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
+        panel.add(imageLabel, BorderLayout.CENTER);
     }
 
 
