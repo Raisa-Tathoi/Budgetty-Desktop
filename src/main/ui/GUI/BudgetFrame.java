@@ -1,14 +1,16 @@
 package ui.GUI;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.*;
 import model.*;
-import ui.console.BudgetApp;
 
 /*
  * Represents the main window in which the BudgetApp is displayed
  */
-public class BudgetFrame extends JFrame {
+public class BudgetFrame extends JFrame implements ActionListener {
 
     private Pet pet;
     private JPanel panel;
@@ -68,16 +70,19 @@ public class BudgetFrame extends JFrame {
     public void renderMainButtons() {
         JButton incomeButton = new JButton("Income");
         incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(incomeButton);
+        incomeButton.addActionListener(e -> new IncomeFrame());
 
         JButton expenseButton = new JButton("Expenses");
         expenseButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(expenseButton);
+        expenseButton.addActionListener(e -> new ExpenseFrame());
 
         JButton petButton = new JButton("Pet");
-        petButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panel.add(incomeButton);
-        panel.add(expenseButton);
+        petButton.setAlignmentX(Component.CENTER_ALIGNMENT);        
         panel.add(petButton);
+        petButton.addActionListener(e -> new PetFrame());
+
     }
 
 
@@ -88,6 +93,12 @@ public class BudgetFrame extends JFrame {
     private void centreOnScreen() {
         Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
+    }
+
+    // override action performed from actionlistener
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
     }
 
 }
