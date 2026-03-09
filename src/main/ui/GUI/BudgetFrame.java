@@ -26,6 +26,8 @@ public class BudgetFrame extends JFrame {
         setLayout(new BorderLayout());
         centreOnScreen();
 
+        mainPanel();
+
         panel = new JPanel();
         panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
 
@@ -37,14 +39,18 @@ public class BudgetFrame extends JFrame {
         JLabel balanceLabel = new JLabel("Balance: " + pet.balance());
         panel.add(balanceLabel, BorderLayout.NORTH);
 
+        renderMainButtons();
         renderPet();
 
         add(panel, BorderLayout.CENTER);
         
-
         setVisible(true);
 
+    }
 
+    //EFFECTS: constructs main panel
+    public void mainPanel() {
+        
     }
 
     // EFFECTS: renders pet image
@@ -60,7 +66,13 @@ public class BudgetFrame extends JFrame {
 
     // EFFECTS: renders Main buttons (income, expense, pet)
     public void renderMainButtons() {
+        JButton incomeButton = new JButton("Income");
+        JButton expenseButton = new JButton("Expenses");
+        JButton petButton = new JButton("Pet");
 
+        panel.add(incomeButton);
+        panel.add(expenseButton);
+        panel.add(petButton);
     }
 
 
