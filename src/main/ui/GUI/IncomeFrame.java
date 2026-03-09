@@ -6,14 +6,42 @@ import model.*;
 
 public class IncomeFrame extends JFrame {
 
+    private JPanel addIncomePanel;
+    private JPanel viewIncomePanel;
+
     // creates new income frame
     public IncomeFrame() {
         setTitle("Income");
         setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new FlowLayout());
+
+        addIncomePanel = new JPanel();
+        addIncomePanel.setBackground(Color.pink);
+        addIncomePanel.setPreferredSize(new Dimension(200, 450));
+
+        viewIncomePanel = new JPanel();
+        viewIncomePanel.setBackground(Color.pink);
+        viewIncomePanel.setPreferredSize(new Dimension(200, 450));
+
+
+        add(addIncomePanel);
+        add(viewIncomePanel);
 
         setVisible(true);
     }
+
+    //effects: renders addIncome
+    public void addIncomePanel() {
+
+    }
+
+    //effects: renders view income
+    public void viewIncomePanel() {
+
+    }
+
+    
     
     
 }
