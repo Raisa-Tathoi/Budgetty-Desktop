@@ -3,12 +3,12 @@ package ui.GUI;
 import java.awt.*;
 import javax.swing.*;
 import model.*;
-import ui.BudgetApp;
+import ui.console.BudgetApp;
 
 /*
  * Represents the main window in which the BudgetApp is displayed
  */
-public class BudgetUIFrame extends JFrame {
+public class BudgetFrame extends JFrame {
 
     private Pet pet;
     private BudgetApp ba;
@@ -16,10 +16,10 @@ public class BudgetUIFrame extends JFrame {
 
     // Constructs main window
     // EFFECTS: sets up window in which the BudgetApp is displayed
-    public BudgetUIFrame() {
+    public BudgetFrame() {
         
         JFrame frame = new JFrame("Budget Friend");
-        frame.setSize(600, 600);
+        frame.setSize(1000, 1000);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         centreOnScreen();
 
@@ -27,7 +27,7 @@ public class BudgetUIFrame extends JFrame {
         Image img = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon scaledIcon = new ImageIcon(img);
 
-        JLabel imageLabel = new JLabel(scaledIcon);
+        JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
 
         
 
@@ -37,8 +37,8 @@ public class BudgetUIFrame extends JFrame {
         frame.add(label, BorderLayout.NORTH);
 
         JPanel panel = new JPanel();
-        panel.setBackground(Color.getHSBColor(0f, 0.2f, 0.96f));
-        panel.add(imageLabel, SwingConstants.CENTER);
+        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
+        panel.add(imageLabel, BorderLayout.CENTER);
 
         frame.add(panel);
 

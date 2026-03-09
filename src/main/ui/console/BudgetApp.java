@@ -1,4 +1,4 @@
-package ui;
+package ui.console;
 
 // creates the console based ui
 // prints total income & total expenses for given month, all income in list, adds income/expense
