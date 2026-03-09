@@ -6,11 +6,13 @@ import model.*;
 
 public class ExpenseFrame extends JFrame {
 
-   private JPanel addExpensePanel;
+    private JPanel addExpensePanel;
     private JPanel viewExpensePanel;
+    private Pet pet;
 
     // creates new expense frame
-    public ExpenseFrame() {
+    public ExpenseFrame(Pet pet) {
+        this.pet = pet;
         setTitle("Expense");
         setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

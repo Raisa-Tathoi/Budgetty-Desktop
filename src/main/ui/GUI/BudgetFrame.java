@@ -71,17 +71,17 @@ public class BudgetFrame extends JFrame implements ActionListener {
         JButton incomeButton = new JButton("Income");
         incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(incomeButton);
-        incomeButton.addActionListener(e -> new IncomeFrame());
+        incomeButton.addActionListener(e -> new IncomeFrame(pet));
 
         JButton expenseButton = new JButton("Expenses");
         expenseButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(expenseButton);
-        expenseButton.addActionListener(e -> new ExpenseFrame());
+        expenseButton.addActionListener(e -> new ExpenseFrame(pet));
 
         JButton petButton = new JButton("Pet");
         petButton.setAlignmentX(Component.CENTER_ALIGNMENT);        
         panel.add(petButton);
-        petButton.addActionListener(e -> new PetFrame());
+        petButton.addActionListener(e -> new PetFrame(pet));
 
     }
 

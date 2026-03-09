@@ -8,9 +8,11 @@ public class IncomeFrame extends JFrame {
 
     private JPanel addIncomePanel;
     private JPanel viewIncomePanel;
+    private Pet pet;
 
     // creates new income frame
-    public IncomeFrame() {
+    public IncomeFrame(Pet pet) {
+        this.pet = pet;
         setTitle("Income");
         setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
