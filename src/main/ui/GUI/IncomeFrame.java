@@ -9,9 +9,10 @@ import model.*;
 
 public class IncomeFrame extends JFrame implements ActionListener{
 
-    private JPanel addIncomePanel;
     private JPanel viewIncomePanel;
+    private JPanel barGraphPanel;
     private Pet pet;
+    private JButton addIncomeButton;
 
     // creates new income frame
     public IncomeFrame(Pet pet) {
@@ -29,30 +30,38 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
     //effects: renders addIncome
     public void viewIncomePanel() {
-        addIncomePanel = new JPanel();
-        addIncomePanel.setBackground(Color.pink);
-        addIncomePanel.setPreferredSize(new Dimension(200, 450));
-        add(addIncomePanel);
+        viewIncomePanel = new JPanel();
+        viewIncomePanel.setBackground(Color.pink);
+        viewIncomePanel.setPreferredSize(new Dimension(200, 450));
+        add(viewIncomePanel);
+        addIncomeButton();
+        
+
     }
 
     //effects: renders view income
     public void barGraphPanel() {
 
-        viewIncomePanel = new JPanel();
-        viewIncomePanel.setBackground(Color.pink);
-        viewIncomePanel.setPreferredSize(new Dimension(200, 450));
-        add(viewIncomePanel);
+        barGraphPanel = new JPanel();
+        barGraphPanel.setBackground(Color.pink);
+        barGraphPanel.setPreferredSize(new Dimension(200, 450));
+        add(barGraphPanel);
 
     }
 
     //Effects: creates a button with actionlistener call to add income
     public void addIncomeButton() {
+        addIncomeButton = new JButton("Add Income");
+        addIncomeButton.addActionListener(e -> addIncome());
+        viewIncomePanel.add(addIncomeButton);
 
     }
 
     //effects: pop-up dialogue box to addIncome, asking for month and amount
     public void addIncome() {
-
+        JFrame test = new JFrame("Boo!");
+        test.setSize(500, 500);
+        test.setVisible(true);
     }
 
     //effects: adds newly added income to viewAllIncomes()
