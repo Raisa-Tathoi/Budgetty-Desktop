@@ -11,17 +11,40 @@ import ui.console.BudgetApp;
 public class BudgetFrame extends JFrame {
 
     private Pet pet;
-    private BudgetApp ba;
+    private JLabel balanceLabel;
     
 
     // Constructs main window
     // EFFECTS: sets up window in which the BudgetApp is displayed
     public BudgetFrame() {
+
+        pet = new Pet("Rosa","May");
         
-        JFrame frame = new JFrame("Budget Friend");
-        frame.setSize(1000, 1000);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setTitle("Budget Friend");
+        setSize(1000, 1000);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
         centreOnScreen();
+
+        JPanel panel = new JPanel();
+
+        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
+        label.setFont(new Font("Arial", Font.BOLD, 20));
+        
+        add(label, BorderLayout.NORTH);
+
+        balanceLabel = new JLabel("Balance: " + pet.balance());
+        panel.add(balanceLabel, BorderLayout.NORTH);
+
+        JButton incomeButton = new JButton("Income");
+        JButton expenseButton = new JButton("Expenses");
+        JButton petButton = new JButton("Pet");
+
+        panel.add(incomeButton);
+        panel.add(expenseButton);
+        panel.add(petButton);
+
+        add(panel, BorderLayout.CENTER);
 
         ImageIcon icon = new ImageIcon("images/cat.png");
         Image img = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
@@ -29,21 +52,19 @@ public class BudgetFrame extends JFrame {
 
         JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
 
-        
-
-        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
-        label.setFont(new Font("Arial", Font.BOLD, 20));
-        
-        frame.add(label, BorderLayout.NORTH);
-
-        JPanel panel = new JPanel();
         panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
         panel.add(imageLabel, BorderLayout.CENTER);
 
-        frame.add(panel);
+        setVisible(true);
 
-        frame.setVisible(true);
+
     }
+
+    // EFFECTS: renders pet image
+    public void renderPet() {
+        
+    }
+
 
 
    // Centres frame on desktop
