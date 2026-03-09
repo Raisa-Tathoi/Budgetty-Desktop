@@ -37,14 +37,6 @@ public class BudgetFrame extends JFrame {
         JLabel balanceLabel = new JLabel("Balance: " + pet.balance());
         panel.add(balanceLabel, BorderLayout.NORTH);
 
-        JButton incomeButton = new JButton("Income");
-        JButton expenseButton = new JButton("Expenses");
-        JButton petButton = new JButton("Pet");
-
-        panel.add(incomeButton);
-        panel.add(expenseButton);
-        panel.add(petButton);
-
         renderPet();
 
         add(panel, BorderLayout.CENTER);
@@ -64,6 +56,11 @@ public class BudgetFrame extends JFrame {
 
         JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
         panel.add(imageLabel, BorderLayout.CENTER);
+    }
+
+    // EFFECTS: renders Main buttons (income, expense, pet)
+    public void renderMainButtons() {
+
     }
 
 
