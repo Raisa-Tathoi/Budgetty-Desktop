@@ -21,28 +21,14 @@ public class BudgetFrame extends JFrame {
         pet = new Pet("Rosa","May");
         
         setTitle("Budget Friend");
-        setSize(1000, 1000);
+        setSize(500, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         centreOnScreen();
 
         mainPanel();
-
-        panel = new JPanel();
-        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
-
-        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
-        label.setFont(new Font("Arial", Font.BOLD, 20));
-        
-        add(label, BorderLayout.NORTH);
-
-        JLabel balanceLabel = new JLabel("Balance: " + pet.balance());
-        panel.add(balanceLabel, BorderLayout.NORTH);
-
         renderMainButtons();
         renderPet();
-
-        add(panel, BorderLayout.CENTER);
         
         setVisible(true);
 
@@ -50,7 +36,20 @@ public class BudgetFrame extends JFrame {
 
     //EFFECTS: constructs main panel
     public void mainPanel() {
+        panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
+
+        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
+        label.setFont(new Font("Arial", Font.BOLD, 20));
         
+        add(label, BorderLayout.NORTH);
+
+        JLabel balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
+        balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(balanceLabel);
+
+        add(panel, BorderLayout.CENTER);
     }
 
     // EFFECTS: renders pet image
@@ -61,14 +60,20 @@ public class BudgetFrame extends JFrame {
         ImageIcon scaledIcon = new ImageIcon(img);
 
         JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
-        panel.add(imageLabel, BorderLayout.CENTER);
+        imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(imageLabel);
     }
 
     // EFFECTS: renders Main buttons (income, expense, pet)
     public void renderMainButtons() {
         JButton incomeButton = new JButton("Income");
+        incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         JButton expenseButton = new JButton("Expenses");
+        expenseButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         JButton petButton = new JButton("Pet");
+        petButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         panel.add(incomeButton);
         panel.add(expenseButton);
