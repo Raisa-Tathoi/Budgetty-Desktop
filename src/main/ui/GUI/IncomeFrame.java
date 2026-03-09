@@ -42,7 +42,6 @@ public class IncomeFrame extends JFrame implements ActionListener{
         viewIncomePanel.setLayout(new BorderLayout());
         add(viewIncomePanel);
         addTopPanel();
-        addIncomeButton();
         viewAllIncome();
         totalIncomeLabel();
         
@@ -51,6 +50,15 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
     //effects: creates a top panel that has the add button and filter button
     public void addTopPanel() {
+        topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+        addIncomeButton();
+        createFilter();
+        viewIncomePanel.add(topPanel, BorderLayout.NORTH);
+    }
+
+    //effects: creates a filter button that filters using month
+    public void createFilter() {
         
     }
 
@@ -68,7 +76,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
     public void addIncomeButton() {
         addIncomeButton = new JButton("Add Income");
         addIncomeButton.addActionListener(e -> addIncome());
-        viewIncomePanel.add(addIncomeButton, BorderLayout.NORTH);
+        topPanel.add(addIncomeButton);
 
     }
 
