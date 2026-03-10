@@ -1,45 +1,186 @@
 package ui.GUI;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
+
 import model.*;
 
-public class ExpenseFrame extends JFrame {
+public class ExpenseFrame extends JFrame implements ActionListener{
 
-    private JPanel addExpensePanel;
     private JPanel viewExpensePanel;
+    private JPanel pieChartPanel;
     private Pet pet;
+    private JButton addExpenseButton;
+    private JTable ExpenseTable;
+    private JLabel totalExpenseLabel;
+    private JComboBox<String> monthFilter;
+    private JPanel topPanel;
+    private TableRowSorter<DefaultTableModel> sorter;
 
-    // creates new expense frame
+    // creates new Expense frame
     public ExpenseFrame(Pet pet) {
         this.pet = pet;
         setTitle("Expense");
-        setSize(500, 500);
+        setSize(700, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new FlowLayout());
+        setLayout(new GridLayout(1, 2, 10, 0));
 
-        addExpensePanel();
         viewExpensePanel();
+        PieChartPanel();
 
         setVisible(true);
     }
 
     //effects: renders addExpense
-    public void addExpensePanel() {
-        addExpensePanel = new JPanel();
-        addExpensePanel.setBackground(Color.pink);
-        addExpensePanel.setPreferredSize(new Dimension(200, 450));
-        add(addExpensePanel);
-    }
-
-    //effects: renders view expense
     public void viewExpensePanel() {
-
         viewExpensePanel = new JPanel();
         viewExpensePanel.setBackground(Color.pink);
-        viewExpensePanel.setPreferredSize(new Dimension(200, 450));
+        viewExpensePanel.setPreferredSize(new Dimension(370, 450));
+        viewExpensePanel.setLayout(new BorderLayout());
         add(viewExpensePanel);
+        addTopPanel();
+        viewAllExpense();
+        totalExpenseLabel();
+        
 
     }
 
+    //effects: creates a top panel that has the add button and filter button
+    public void addTopPanel() {
+        topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+        addExpenseButton();
+        createFilter();
+        viewExpensePanel.add(topPanel, BorderLayout.NORTH);
+    }
+
+    //effects: creates a filter button that filters using month
+    public void createFilter() {
+        String[] months = {
+            "All", "Jan", "Feb", "Mar", "Apr",
+            "May", "Jun", "Jul", "Aug",
+            "Sep", "Oct", "Nov", "Dec"
+        };
+
+        monthFilter = new JComboBox<>(months);
+
+        monthFilter.addActionListener(e -> filterTable());
+
+        topPanel.add(new JLabel("Filter:"));
+        topPanel.add(monthFilter);
+    }
+
+    //effects: filter table using selected month
+    public void filterTable() {
+        String selectedMonth = (String) monthFilter.getSelectedItem();
+
+        if (selectedMonth.equalsIgnoreCase("All")) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)^" + selectedMonth, 0));
+        }
+    }
+
+    //Effects: creates a button with actionlistener call to add Expense
+    public void addExpenseButton() {
+        addExpenseButton = new JButton("Add Expense");
+        addExpenseButton.addActionListener(e -> addExpense());
+        topPanel.add(addExpenseButton);
+
+    }
+
+    //effects: pop-up dialogue box to addExpense, asking for month and amount
+    public void addExpense() {
+        String amountStr = JOptionPane.showInputDialog("Enter Expense amount:");
+        int amount = Integer.parseInt(amountStr);
+
+        String month = JOptionPane.showInputDialog("Enter month:");
+        String lowerMonth = month.toLowerCase();
+        String formattedMonth = lowerMonth.substring(0,1).toUpperCase() + lowerMonth.substring(1);
+
+        String category = JOptionPane.showInputDialog("What Category is this for:");
+
+        Expense Expense = new Expense(amount, formattedMonth, category);
+        pet.getExpenses().add(Expense);
+
+        refreshExpense();
+        updateTotalExpense();
+
+        JOptionPane.showMessageDialog(this, "Expense added!");
+    }
+
+    //effects: updates total Expense once new Expense is added
+    public void updateTotalExpense() {
+        String month = pet.getMonth();
+
+        totalExpenseLabel.setText(
+            "Total Expense for " + month + ": " +
+            pet.getExpenses().totalExpenses(month)
+        );
+    }
+
+    //effects: adds newly added Expense to viewAllExpenses()
+    public void refreshExpense() {
+
+        DefaultTableModel model = (DefaultTableModel) ExpenseTable.getModel();
+        model.setRowCount(0);
+
+        for (Expense i : pet.getExpenses().getExpenses()) {
+            model.addRow(new Object[]{
+                    i.getMonth(),
+                    i.getAmount()
+            });
+        }
+        
+    }
+
+    // effects: lists all Expense with amount and month
+    public void viewAllExpense() {
+
+        String[] columns = {"Month", "Amount"};
+
+        DefaultTableModel model = new DefaultTableModel(columns,0);
+        ExpenseTable = new JTable(model);
+
+        sorter = new TableRowSorter<>(model);
+        ExpenseTable.setRowSorter(sorter);
+
+        JScrollPane scroll = new JScrollPane(ExpenseTable);
+
+        viewExpensePanel.add(scroll, BorderLayout.CENTER);
+
+    }
+
+    public void totalExpenseLabel() {
+        String month = pet.getMonth();
+        totalExpenseLabel = new JLabel("Total Expense for " + month + ": " + pet.getExpenses().totalExpenses(month));
+        totalExpenseLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        viewExpensePanel.add(totalExpenseLabel, BorderLayout.SOUTH);
+
+    }
+
+    //effects: renders view Expense
+    public void PieChartPanel() {
+
+        pieChartPanel = new JPanel(new BorderLayout());
+        pieChartPanel.setBackground(Color.pink);
+
+        add(pieChartPanel);
+        
+    }
+
+    
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        //
+    }
+
+    
+    
 }

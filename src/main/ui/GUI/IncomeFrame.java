@@ -21,6 +21,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
     private JComboBox<String> monthFilter;
     private JPanel topPanel;
     private TableRowSorter<DefaultTableModel> sorter;
+    private BarGraph barGraph;
 
     // creates new income frame
     public IncomeFrame(Pet pet) {
@@ -108,6 +109,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
 
         refreshIncome();
         updateTotalIncome();
+        barGraph.repaint();
 
         JOptionPane.showMessageDialog(this, "Income added!");
     }
@@ -165,14 +167,23 @@ public class IncomeFrame extends JFrame implements ActionListener{
     //effects: renders view income
     public void barGraphPanel() {
 
-        barGraphPanel = new JPanel();
+        barGraphPanel = new JPanel(new BorderLayout());
         barGraphPanel.setBackground(Color.pink);
-        barGraphPanel.setPreferredSize(new Dimension(275, 450));
+
+        barGraph = new BarGraph(pet);
+        barGraph.setBackground(Color.pink);
+
+        JButton refreshGraph = new JButton("Refresh Graph after new Expense");
+        refreshGraph.addActionListener(e -> barGraph.repaint());
+        
+        
+        barGraphPanel.add(refreshGraph, BorderLayout.NORTH);
+        barGraphPanel.add(barGraph, BorderLayout.CENTER);
+
         add(barGraphPanel);
 
     }
 
-    
 
     @Override
     public void actionPerformed(ActionEvent e) {
