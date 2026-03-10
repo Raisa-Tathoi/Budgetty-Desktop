@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 import model.*;
+import persistence.*;
 
 /*
  * Represents the main window in which the BudgetApp is displayed
@@ -35,6 +36,26 @@ public class BudgetFrame extends JFrame implements ActionListener {
         
         setVisible(true);
 
+    }
+
+    //effects: save button
+    public void saveButton() {
+
+    }
+
+    //effects: saving pet
+    public void savePet() {
+
+    }
+
+    //effects: loading pop up
+    public void loadPopUp() {
+
+    }
+
+    //effects: load pet
+    public void loadPet() {
+        
     }
 
     //EFFECTS: constructs main panel

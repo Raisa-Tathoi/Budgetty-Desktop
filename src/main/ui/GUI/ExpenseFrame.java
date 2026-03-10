@@ -10,6 +10,7 @@ import javax.swing.table.TableRowSorter;
 
 import model.*;
 
+
 public class ExpenseFrame extends JFrame implements ActionListener{
 
     private JPanel viewExpensePanel;
