@@ -22,11 +22,13 @@ public class ExpenseFrame extends JFrame implements ActionListener{
     private JPanel topPanel;
     private TableRowSorter<DefaultTableModel> sorter;
 
+    private JComboBox<String> categoryFilter;
+
     // creates new Expense frame
     public ExpenseFrame(Pet pet) {
         this.pet = pet;
         setTitle("Expense");
-        setSize(700, 500);
+        setSize(1000, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new GridLayout(1, 2, 10, 0));
 
@@ -40,7 +42,6 @@ public class ExpenseFrame extends JFrame implements ActionListener{
     public void viewExpensePanel() {
         viewExpensePanel = new JPanel();
         viewExpensePanel.setBackground(Color.pink);
-        viewExpensePanel.setPreferredSize(new Dimension(370, 450));
         viewExpensePanel.setLayout(new BorderLayout());
         add(viewExpensePanel);
         addTopPanel();
@@ -55,12 +56,36 @@ public class ExpenseFrame extends JFrame implements ActionListener{
         topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         addExpenseButton();
-        createFilter();
+        createMonthFilter();
+        createCategoryFilter();
         viewExpensePanel.add(topPanel, BorderLayout.NORTH);
     }
 
     //effects: creates a filter button that filters using month
-    public void createFilter() {
+    public void createCategoryFilter() {
+        String[] categories = {"All", "Food", "Transport", "Entertainment", "Bills", "Shopping", "Household", "Miscellaneous"};
+        categoryFilter = new JComboBox<>(categories);
+
+        categoryFilter.addActionListener(e -> filterCategory());
+
+        topPanel.add(new JLabel("Category:"));
+        topPanel.add(categoryFilter);
+    }
+
+    //effects: filters by category
+    public void filterCategory() {
+        
+        String selectedCat = (String) categoryFilter.getSelectedItem();
+
+        if (selectedCat.equalsIgnoreCase("All")) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(RowFilter.regexFilter(selectedCat, 0));
+        }
+    }
+
+    //effects: creates a filter button that filters by using month
+    public void createMonthFilter() {
         String[] months = {
             "All", "Jan", "Feb", "Mar", "Apr",
             "May", "Jun", "Jul", "Aug",
@@ -71,7 +96,7 @@ public class ExpenseFrame extends JFrame implements ActionListener{
 
         monthFilter.addActionListener(e -> filterTable());
 
-        topPanel.add(new JLabel("Filter:"));
+        topPanel.add(new JLabel("Month:"));
         topPanel.add(monthFilter);
     }
 
@@ -103,8 +128,7 @@ public class ExpenseFrame extends JFrame implements ActionListener{
         String lowerMonth = month.toLowerCase();
         String formattedMonth = lowerMonth.substring(0,1).toUpperCase() + lowerMonth.substring(1);
 
-        String category = JOptionPane.showInputDialog("What Category is this for:");
-
+        String category = selectCategory();
         Expense Expense = new Expense(amount, formattedMonth, category);
         pet.getExpenses().add(Expense);
 
@@ -112,6 +136,23 @@ public class ExpenseFrame extends JFrame implements ActionListener{
         updateTotalExpense();
 
         JOptionPane.showMessageDialog(this, "Expense added!");
+    }
+
+    // effects: displays drop down option to select category
+    public String selectCategory() {
+        String[] categories = {"Food", "Transport", "Entertainment", "Bills", "Shopping", "Household", "Miscellaneous"};
+        String selectedCategory = (String) JOptionPane.showInputDialog(
+            this,
+            "Select Category:",
+            "Category",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            categories,
+            categories[6]
+        );
+
+        return selectedCategory;
+
     }
 
     //effects: updates total Expense once new Expense is added
@@ -133,7 +174,8 @@ public class ExpenseFrame extends JFrame implements ActionListener{
         for (Expense i : pet.getExpenses().getExpenses()) {
             model.addRow(new Object[]{
                     i.getMonth(),
-                    i.getAmount()
+                    i.getAmount(),
+                    i.getCategory(),
             });
         }
         
@@ -142,7 +184,7 @@ public class ExpenseFrame extends JFrame implements ActionListener{
     // effects: lists all Expense with amount and month
     public void viewAllExpense() {
 
-        String[] columns = {"Month", "Amount"};
+        String[] columns = {"Month", "Amount", "Category"};
 
         DefaultTableModel model = new DefaultTableModel(columns,0);
         ExpenseTable = new JTable(model);
@@ -169,6 +211,7 @@ public class ExpenseFrame extends JFrame implements ActionListener{
 
         pieChartPanel = new JPanel(new BorderLayout());
         pieChartPanel.setBackground(Color.pink);
+        
 
         add(pieChartPanel);
         
