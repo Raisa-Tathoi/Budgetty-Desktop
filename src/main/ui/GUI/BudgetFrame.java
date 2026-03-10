@@ -38,7 +38,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     }
 
-    //effects: save button
+    //effects: saves pet and quits application
     public void saveButton() {
 
     }
@@ -48,6 +48,11 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     }
 
+    // effects: opens a pop up window when trying to close the application that asks to save or no
+    public void savePopUp() {
+        
+    }
+
     //effects: loading pop up
     public void loadPopUp() {
 
@@ -55,7 +60,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     //effects: load pet
     public void loadPet() {
-        
+
     }
 
     //EFFECTS: constructs main panel
