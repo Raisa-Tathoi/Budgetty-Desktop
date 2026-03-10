@@ -7,17 +7,33 @@ import model.*;
 public class PetFrame extends JFrame {
 
     private Pet pet;
+    private JProgressBar healthBar;
+    private JPanel panel;
+    private JLabel healthLabel;
 
     // creates new Pet frame
     public PetFrame(Pet pet) {
         this.pet = pet;
         setTitle("Pet");
         setSize(500, 500);
-        setBackground(Color.pink);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        mainPanel();
+        displayIntro();
+        feedPetButton();
         renderPet();
+        displayHealthBar();
+        refreshHealthButton();
 
         setVisible(true);
+    }
+
+    //effects: constructs a main panel
+    public void mainPanel() {
+        panel = new JPanel();
+        panel.setBackground(Color.PINK);
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        setContentPane(panel);
     }
     
     // EFFECTS: renders pet image
@@ -29,7 +45,7 @@ public class PetFrame extends JFrame {
 
         JLabel imageLabel = new JLabel(scaledIcon, SwingConstants.CENTER);
         imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        add(imageLabel);
+        panel.add(imageLabel);
     }
 
     // effects: feed pet button
@@ -54,12 +70,42 @@ public class PetFrame extends JFrame {
 
     //effects: displays pet's health bar
     public void displayHealthBar() {
+        healthBar = new JProgressBar(-100, 100);
+
+        double health = pet.getHealth();
+        int intHealth = (int) Math.round(health);
+
+        healthBar.setValue(intHealth);
+        healthBar.setMaximumSize(new Dimension(200, 20));
+
+        healthLabel = new JLabel("Health Score: " + health);
+
+        healthLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        healthBar.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        panel.add(healthLabel);
+        panel.add(healthBar);
+
 
     }
 
     //effects: button to refresh health
+    public void refreshHealthButton() {
+
+        JButton refreshHealth = new JButton("Refresh Health");
+        refreshHealth.addActionListener(e -> refreshHealth());
+
+        refreshHealth.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(refreshHealth);
+
+    }
+
     public void refreshHealth() {
-        
+        double health = pet.getHealth();
+        int intHealth = (int) Math.round(health);
+
+        healthBar.setValue(intHealth);
+        healthLabel.setText("Health Score: " + health);
     }
 
     
