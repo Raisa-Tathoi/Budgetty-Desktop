@@ -65,6 +65,10 @@ public class PetFrame extends JFrame {
 
     //effects: displays pet name and month
     public void displayIntro() {
+        
+        JLabel intro = new JLabel("Hello! I am " + pet.getName() + "!" + "\nHere to help you with your finances for " + pet.getMonth() + ":) ");
+        intro.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(intro);
 
     }
 
@@ -89,6 +93,7 @@ public class PetFrame extends JFrame {
 
     }
 
+    //refresh balance before trying to refresh health
     //effects: button to refresh health
     public void refreshHealthButton() {
 
