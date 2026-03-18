@@ -10,7 +10,7 @@ import javax.swing.table.TableRowSorter;
 
 import model.*;
 
-public class IncomeFrame extends JFrame implements ActionListener{
+public class IncomeFrame extends JFrame implements ActionListener {
 
     private JPanel viewIncomePanel;
     private JPanel barGraphPanel;
@@ -153,6 +153,8 @@ public class IncomeFrame extends JFrame implements ActionListener{
         JScrollPane scroll = new JScrollPane(incomeTable);
 
         viewIncomePanel.add(scroll, BorderLayout.CENTER);
+
+        refreshIncome();
 
     }
 

@@ -45,3 +45,5 @@ A *bulleted* list:
 - item 3
 
 An example of text with **bold** and *italic* fonts.  
+
+Can only refresh cat health once Balance is refreshed

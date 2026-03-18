@@ -49,8 +49,8 @@ public class Expenses implements Writable {
     public int totalExpenses(String month, String category) {
         int totalExpense = 0;
         for (Expense e : expenses) {
-            if (month == e.getMonth()) {
-                if (category == e.getCategory()) {
+            if (month.equals(e.getMonth())) {
+                if (category.equals(e.getCategory())) {
                     totalExpense = totalExpense + e.getAmount();
                 }                
             }

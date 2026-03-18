@@ -24,6 +24,7 @@ public class ExpenseFrame extends JFrame implements ActionListener{
     private TableRowSorter<DefaultTableModel> sorter;
 
     private JComboBox<String> categoryFilter;
+    private PieChart pieChart;
 
     // creates new Expense frame
     public ExpenseFrame(Pet pet) {
@@ -213,7 +214,16 @@ public class ExpenseFrame extends JFrame implements ActionListener{
 
         pieChartPanel = new JPanel(new BorderLayout());
         pieChartPanel.setBackground(Color.pink);
+
+        pieChart = new PieChart(pet);
+        pieChart.setBackground(Color.pink);
+
+        JButton refreshChart = new JButton("Refresh Graph after new Expense");
+        refreshChart.addActionListener(e -> pieChart.repaint());
         
+        
+        pieChartPanel.add(refreshChart, BorderLayout.NORTH);
+        pieChartPanel.add(pieChart, BorderLayout.CENTER);
 
         add(pieChartPanel);
         
