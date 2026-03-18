@@ -18,6 +18,15 @@ public class BarGraph extends JPanel {
     private String month;
     private int totalIncome;
     private int totalExpense;
+    private int incomeHeight;
+    private int expenseHeight;
+    private int baseY;
+    private int expenseX;
+    private int incomeX;
+    private int barWidth = 80;
+    private int width;
+    private int height;
+    private int max;
 
     //effects: creates an instance of a bar graph
     public BarGraph(Pet pet) {
@@ -29,43 +38,43 @@ public class BarGraph extends JPanel {
     protected void paintComponent(final Graphics g) {
         super.paintComponent(g);
 
-        int width = getWidth();
-        int height = getHeight();
+        width = getWidth();
+        height = getHeight();
+        baseY = height - 50;
 
-        int barWidth = 80;
-        
         month = pet.getMonth();
         totalIncome = pet.getIncomes().totalIncomes(month);
         totalExpense = pet.getExpenses().totalExpenses(month);
 
-        int max = Math.max(totalIncome, totalExpense);
+        max = Math.max(totalIncome, totalExpense);
 
         if (max == 0) {
             return;
         }
 
-        int incomeHeight = (int) ((double) totalIncome / max * (height - 100));
-        int expenseHeight = (int) ((double) totalExpense / max * (height - 100));
+        incomeGraph(g);
+        expenseGraph(g);
+    }
 
-        int incomeX = width / 3;
-        int expenseX = 2 * width / 3;
+    // effects: builds income bar
+    public void incomeGraph(final Graphics g) {
+        incomeHeight = (int) ((double) totalIncome / max * (height - 100));
+        incomeX = width / 3;
 
-        int baseY = height - 50;
-
-        // Income bar
-        g.setColor(Color.GREEN);
+        g.setColor(Color.getHSBColor(1.58f, 0.98f, 0.196f));
         g.fillRect(incomeX, baseY - incomeHeight, barWidth, incomeHeight);
-
-        // Expense bar
-        g.setColor(Color.RED);
-        g.fillRect(expenseX, baseY - expenseHeight, barWidth, expenseHeight);
-
-        g.setColor(Color.BLACK);
-
         g.drawString("Income", incomeX + 10, baseY + 15);
-        g.drawString("Expense", expenseX + 5, baseY + 15);
-
         g.drawString("$" + totalIncome, incomeX + 10, baseY - incomeHeight - 5);
+
+    }
+
+    public void expenseGraph(final Graphics g) {
+        expenseHeight = (int) ((double) totalExpense / max * (height - 100));
+        expenseX = 2 * width / 3;
+
+        g.setColor(Color.getHSBColor(3.38f, 0.98f, 0.196f));
+        g.fillRect(expenseX, baseY - expenseHeight, barWidth, expenseHeight);
+        g.drawString("Expense", expenseX + 5, baseY + 15);
         g.drawString("$" + totalExpense, expenseX + 5, baseY - expenseHeight - 5);
     }
 }

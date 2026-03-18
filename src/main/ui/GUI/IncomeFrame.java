@@ -28,7 +28,7 @@ public class IncomeFrame extends JFrame implements ActionListener{
         this.pet = pet;
         setTitle("Income");
         setSize(700, 500);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLayout(new GridLayout(1, 2, 10, 0));
 
         viewIncomePanel();

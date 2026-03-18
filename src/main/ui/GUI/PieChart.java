@@ -1,4 +1,4 @@
-package ui.console;
+package ui.GUI;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 

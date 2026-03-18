@@ -1,17 +1,15 @@
 {
-    "incomes": {"income": [
-        {
-            "amount": 200,
-            "month": "may"
-        },
-        {
-            "amount": 300,
-            "month": "may"
-        }
-    ]},
-    "lastSavings": 500,
-    "month": "may",
-    "name": "ros",
-    "health": 50,
-    "expenses": {"expense": []}
+    "incomes": {"income": [{
+        "amount": 200,
+        "month": "March"
+    }]},
+    "lastSavings": -100,
+    "month": "March",
+    "name": "Rosa",
+    "health": -10,
+    "expenses": {"expense": [{
+        "amount": 300,
+        "month": "March",
+        "category": "Miscellaneous"
+    }]}
 }

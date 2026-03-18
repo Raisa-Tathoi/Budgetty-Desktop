@@ -30,7 +30,8 @@ public class ExpenseFrame extends JFrame implements ActionListener{
         this.pet = pet;
         setTitle("Expense");
         setSize(1000, 500);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
         setLayout(new GridLayout(1, 2, 10, 0));
 
         viewExpensePanel();
