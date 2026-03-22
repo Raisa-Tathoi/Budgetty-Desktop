@@ -20,11 +20,15 @@ public class PetFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
         mainPanel();
+        panel.add(Box.createVerticalGlue());
+        
         displayIntro();
         feedPetButton();
         renderPet();
         displayHealthBar();
         refreshHealthButton();
+
+        panel.add(Box.createVerticalGlue());
 
         setVisible(true);
     }
@@ -35,6 +39,8 @@ public class PetFrame extends JFrame {
         panel.setBackground(Color.PINK);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         setContentPane(panel);
+
+        
     }
 
     // EFFECTS: renders pet image

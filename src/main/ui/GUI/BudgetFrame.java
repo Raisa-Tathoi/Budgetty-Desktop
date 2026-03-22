@@ -50,6 +50,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
         renderPet();
         saveButton();
 
+        panel.add(Box.createVerticalGlue());
+
         setVisible(true);
 
     }
@@ -150,6 +152,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
         label.setFont(new Font("Arial", Font.BOLD, 20));
 
         add(label, BorderLayout.NORTH);
+
+        panel.add(Box.createVerticalGlue());
 
         balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
         balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
