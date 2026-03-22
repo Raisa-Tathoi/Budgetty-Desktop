@@ -130,7 +130,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     // effects: load pet
     public void loadPet() {
-        try {
+        try { 
             pet = jsonReader.read();
             System.out.println("Loaded pet!");
         } catch (Exception e) {
