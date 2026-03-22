@@ -154,7 +154,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
         balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
         balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(balanceLabel);
-        updateBalanceButton();
+       // updateBalanceButton();
 
         add(panel, BorderLayout.CENTER);
     }
@@ -162,15 +162,6 @@ public class BudgetFrame extends JFrame implements ActionListener {
     // effects: updates balance
     public void updateBalance() {
         balanceLabel.setText("Balance for " + pet.getMonth() + ": " + pet.balance());
-    }
-
-    // effects: creates refresh balance button
-    public void updateBalanceButton() {
-        JButton updateBalanceButton = new JButton("Refresh Balance");
-        updateBalanceButton.addActionListener(e -> updateBalance());
-        updateBalanceButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panel.add(updateBalanceButton);
-
     }
 
     // EFFECTS: renders pet image
@@ -190,12 +181,12 @@ public class BudgetFrame extends JFrame implements ActionListener {
         JButton incomeButton = new JButton("Income");
         incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(incomeButton);
-        incomeButton.addActionListener(e -> new IncomeFrame(pet));
+        incomeButton.addActionListener(e -> new IncomeFrame(pet, this::updateBalance));
 
         JButton expenseButton = new JButton("Expenses");
         expenseButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(expenseButton);
-        expenseButton.addActionListener(e -> new ExpenseFrame(pet));
+        expenseButton.addActionListener(e -> new ExpenseFrame(pet, this::updateBalance));
 
         JButton petButton = new JButton("Pet");
         petButton.setAlignmentX(Component.CENTER_ALIGNMENT);

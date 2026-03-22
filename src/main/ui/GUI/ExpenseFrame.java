@@ -29,9 +29,12 @@ public class ExpenseFrame extends JFrame implements ActionListener {
     private int totalExpense;
     private Map<String, Integer> categoryMap;
 
+    private Runnable onUpdate;
+
     // creates new Expense frame
-    public ExpenseFrame(Pet pet) {
+    public ExpenseFrame(Pet pet, Runnable onUpdate) {
         this.pet = pet;
+        this.onUpdate = onUpdate;
         setTitle("Expense");
         setSize(1000, 500);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -88,7 +91,7 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         if (selectedCat.equalsIgnoreCase("All")) {
             sorter.setRowFilter(null);
         } else {
-            sorter.setRowFilter(RowFilter.regexFilter(selectedCat, 0));
+            sorter.setRowFilter(RowFilter.regexFilter(selectedCat, 2));
         }
     }
 
@@ -144,6 +147,7 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         updateTotalExpense();
         updateData();
         pieChart.repaint();
+        onUpdate.run();
 
         JOptionPane.showMessageDialog(this, "Expense added!");
     }

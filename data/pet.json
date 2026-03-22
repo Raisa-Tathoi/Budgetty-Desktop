@@ -11,12 +11,20 @@
         {
             "amount": 60,
             "month": "March"
+        },
+        {
+            "amount": 1000,
+            "month": "March"
+        },
+        {
+            "amount": 1000,
+            "month": "March"
         }
     ]},
-    "lastSavings": -760,
+    "lastSavings": 240,
     "month": "March",
     "name": "Rosa",
-    "health": -76,
+    "health": 24,
     "expenses": {"expense": [
         {
             "amount": 300,
@@ -42,6 +50,21 @@
             "amount": 70,
             "month": "March",
             "category": "Transport"
+        },
+        {
+            "amount": 1000,
+            "month": "March",
+            "category": "Miscellaneous"
+        },
+        {
+            "amount": 400,
+            "month": "May",
+            "category": "Miscellaneous"
+        },
+        {
+            "amount": 100,
+            "month": "May",
+            "category": "Miscellaneous"
         }
     ]}
 }

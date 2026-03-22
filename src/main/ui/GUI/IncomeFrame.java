@@ -23,10 +23,12 @@ public class IncomeFrame extends JFrame implements ActionListener {
     private JPanel topPanel;
     private TableRowSorter<DefaultTableModel> sorter;
     private BarGraph barGraph;
+    private Runnable onUpdate;
 
     // creates new income frame
-    public IncomeFrame(Pet pet) {
+    public IncomeFrame(Pet pet, Runnable onUpdate) {
         this.pet = pet;
+        this.onUpdate = onUpdate;
         setTitle("Income");
         setSize(700, 500);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -110,6 +112,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
         refreshIncome();
         updateTotalIncome();
         barGraph.repaint();
+        onUpdate.run();
         
 
         JOptionPane.showMessageDialog(this, "Income added!");
