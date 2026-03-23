@@ -33,7 +33,15 @@ Like a pet whose state depended on our month savings!!
 - As a user, I want to have the option to save my progress & quit or just quit my application in the main menu
 - As a user, I want to have the option to load my previous progress when I start the application
 
-
+## Instructions for End User
+- You can view the panel that displays the Xs that have already been added to the Y by clicking on the Income/Expense button on Main page
+- You can "add X to a Y" by going to IncomeFrame and then clicking on "Add Income" in the top of the left panel in Income Frame. Same for expense
+- You can filter by category for Expense by clicking on filter drop down at top of Expense frame and selecting category.
+- Month for income but clicking on the filter drop down at the top of the Income frame and selecting month. 
+- You can locate my visual component by going to Income frame and adding an income or going to Expense frame and adding expense. You can also go to Pet frame to see Pet health bar and pet mood change when bar is positive.
+- You can save the state of my application by clicking on "Save and Quit" in main menu.
+- You can reload the state of my application by selecting "Yes" on the pop up when you first try to run the application.
+- Be sure to click the refreshHealth button in Pet when balance changes.
 
 # Title
 
