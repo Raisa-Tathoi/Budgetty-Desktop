@@ -31,6 +31,10 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
         setTitle("Budget Friend");
         setSize(700, 500);
+
+        setLayout(new BorderLayout());
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation(screenSize.width - getWidth(), 0);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -39,10 +43,6 @@ public class BudgetFrame extends JFrame implements ActionListener {
                 savePopUp();
             }
         });
-
-        setLayout(new BorderLayout());
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        setLocation(screenSize.width - getWidth(), 0);
 
         loadPopUp();
 
@@ -57,48 +57,60 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     }
 
-    // effects: saves pet and quits application
-    public void saveButton() {
-        saveButton = new JButton("Save and Quit");
-        saveButton.addActionListener(e -> savePopUp());
-        saveButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panel.add(saveButton);
+    // MODIFIES: this
+    // EFFECTS: constructs and adds main panel with balance label to frame
+    public void mainPanel() {
+        panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
 
+        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
+        label.setFont(new Font("Arial", Font.BOLD, 20));
+        add(label, BorderLayout.NORTH);
+
+        panel.add(Box.createVerticalGlue());
+
+        balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
+        balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(balanceLabel);
+
+        add(panel, BorderLayout.CENTER);
     }
 
-    // effects: saving pet
-    public void savePet() {
-        try {
-            jsonWriter.open();
-            jsonWriter.write(pet);
-            jsonWriter.close();
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
-        }
 
-    }
-
-    // effects: opens a pop up window when trying to close the application that asks
-    // to save or no
-    public void savePopUp() {
+    // MODIFIES: this
+    // EFFECTS: opens a pop up asking to load previous data;
+    //          loads pet if YES, creates new pet if NO
+    public void loadPopUp() {
         int result = JOptionPane.showConfirmDialog(
                 this,
-                "Do you want to save before quitting?",
-                "Save & Quit",
-                JOptionPane.YES_NO_CANCEL_OPTION);
+                "Load previous progress?",
+                "Load",
+                JOptionPane.YES_NO_OPTION);
 
         if (result == JOptionPane.YES_OPTION) {
-            savePet();
-            System.exit(0);
-        } else if (result == JOptionPane.NO_OPTION) {
-            System.exit(0);
-        } else if (result == JOptionPane.CANCEL_OPTION) {
-            return;
+            loadPet();
+        } else {
+            customizePet();
         }
 
     }
 
-    // effects: customize pet
+    // MODIFIES: this
+    // EFFECTS: loads pet from JSON file; creates a default pet if loading fails
+    public void loadPet() {
+        try {
+            pet = jsonReader.read();
+            System.out.println("Loaded pet!");
+        } catch (Exception e) {
+            System.out.println("Unable to load pet, starting new.");
+            pet = new Pet("Rosa", "May"); 
+        }
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prompts user to enter a name and month, then creates a new pet
     public void customizePet() {
         String name = JOptionPane.showInputDialog(
                 this,
@@ -115,61 +127,14 @@ public class BudgetFrame extends JFrame implements ActionListener {
                 "Hello! I am " + name + "!\nHere to help you track your finances for " + month + "!");
     }
 
-    // effects: loading pop up
-    public void loadPopUp() {
-        int result = JOptionPane.showConfirmDialog(
-                this,
-                "Load previous progress?",
-                "Load",
-                JOptionPane.YES_NO_OPTION);
-
-        if (result == JOptionPane.YES_OPTION) {
-            loadPet();
-        } else {
-            customizePet();
-        }
-
-    }
-
-    // effects: load pet
-    public void loadPet() {
-        try { 
-            pet = jsonReader.read();
-            System.out.println("Loaded pet!");
-        } catch (Exception e) {
-            System.out.println("Unable to load pet, starting new.");
-            pet = new Pet("Rosa", "May"); // fallback
-        }
-
-    }
-
-    // EFFECTS: constructs main panel
-    public void mainPanel() {
-        panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(Color.getHSBColor(0.28f, 0.2f, 0.941f));
-
-        JLabel label = new JLabel("Welcome to your Budget Friend!", SwingConstants.CENTER);
-        label.setFont(new Font("Arial", Font.BOLD, 20));
-
-        add(label, BorderLayout.NORTH);
-
-        panel.add(Box.createVerticalGlue());
-
-        balanceLabel = new JLabel("Balance for " + pet.getMonth() + ": " + pet.balance());
-        balanceLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panel.add(balanceLabel);
-       // updateBalanceButton();
-
-        add(panel, BorderLayout.CENTER);
-    }
-
-    // effects: updates balance
+    // MODIFIES: this
+    // EFFECTS: updates balance label to reflect current pet balance
     public void updateBalance() {
         balanceLabel.setText("Balance for " + pet.getMonth() + ": " + pet.balance());
     }
 
-    // EFFECTS: renders pet image
+    // MODIFIES: this
+    // EFFECTS: renders scaled pet image and adds it to panel
     public void renderPet() {
 
         ImageIcon icon = new ImageIcon("images/fun_cat.jpg");
@@ -181,7 +146,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
         panel.add(imageLabel);
     }
 
-    // EFFECTS: renders Main buttons (income, expense, pet)
+    // MODIFIES: this
+    // EFFECTS: renders Main menu buttons (income, expense and pet) and adds them to panel
     public void renderMainButtons() {
         JButton incomeButton = new JButton("Income");
         incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -199,14 +165,50 @@ public class BudgetFrame extends JFrame implements ActionListener {
         petButton.addActionListener(e -> new PetFrame(pet));
 
     }
-/* 
-    // Centres frame on desktop
+
     // MODIFIES: this
-    // EFFECTS: location of frame is set so frame is centred on desktop
-    private void centreOnScreen() {
-        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
-        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
-    } */
+    // EFFECTS: adds save and quit button to panel
+    public void saveButton() {
+        saveButton = new JButton("Save and Quit");
+        saveButton.addActionListener(e -> savePopUp());
+        saveButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(saveButton);
+
+    }
+
+    // EFFECTS: writes pet data to JSON file;
+    // prints error message if file not found
+    public void savePet() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(pet);
+            jsonWriter.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+
+    }
+
+    // EFFECTS: opens a pop up asking to save before quitting;
+    // saves and quits if YES, quits without saving if NO,
+    // returns to application if CANCEL
+    public void savePopUp() {
+        int result = JOptionPane.showConfirmDialog(
+                this,
+                "Do you want to save before quitting?",
+                "Save & Quit",
+                JOptionPane.YES_NO_CANCEL_OPTION);
+
+        if (result == JOptionPane.YES_OPTION) {
+            savePet();
+            System.exit(0);
+        } else if (result == JOptionPane.NO_OPTION) {
+            System.exit(0);
+        } else if (result == JOptionPane.CANCEL_OPTION) {
+            return;
+        }
+
+    }
 
     // override action performed from actionlistener
     @Override
