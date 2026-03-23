@@ -4,6 +4,9 @@ import java.awt.*;
 import javax.swing.*;
 import model.*;
 
+/*
+ * Represents the Pet window displaying pet info, health, and actions
+ */
 public class PetFrame extends JFrame {
 
     private Pet pet;
@@ -12,7 +15,7 @@ public class PetFrame extends JFrame {
     private JLabel healthLabel;
     private JLabel icon;
 
-    // creates new Pet frame
+    // EFFECTS: sets up Pet window positioned at bottom right of screen
     public PetFrame(Pet pet) {
         this.pet = pet;
         setTitle("Pet");
@@ -24,8 +27,6 @@ public class PetFrame extends JFrame {
 
         mainPanel();
         panel.add(Box.createVerticalGlue());
-        
-
         displayIntro();
         feedPetButton();
         renderPet();
@@ -37,7 +38,8 @@ public class PetFrame extends JFrame {
         setVisible(true);
     }
 
-    // effects: constructs a main panel
+    // MODIFIES: this
+    // EFFECTS: constructs and sets main panel with vertical box layout
     public void mainPanel() {
         panel = new JPanel();
         panel.setBackground(Color.getHSBColor(0.60f, 0.308f, 0.992f));
@@ -47,15 +49,15 @@ public class PetFrame extends JFrame {
         
     }
 
-    // EFFECTS: renders pet image
+    // MODIFIES: this
+    // EFFECTS: renders pet icon based on current health and adds it to panel
     public void renderPet() {
-
         icon = new JLabel(getPetIcon(), SwingConstants.CENTER);
         icon.setAlignmentX(Component.CENTER_ALIGNMENT);
         panel.add(icon);
-
     }
 
+    // EFFECTS: returns a scaled pet icon; happy if health > 0, sad otherwise
     private ImageIcon getPetIcon() {
         String imagePath = null;
 
@@ -71,7 +73,8 @@ public class PetFrame extends JFrame {
 
     }
 
-    // effects: feed pet button
+    // MODIFIES: this
+    // EFFECTS: adds a feed button that feeds the pet and refreshes health display
     public void feedPetButton() {
         JButton feedPetButton = new JButton("Feed Me!");
         feedPetButton.addActionListener(e -> {
@@ -83,33 +86,28 @@ public class PetFrame extends JFrame {
         panel.add(feedPetButton);
     }
 
-    // effects: edit pet name button
-    public void editPetName() {
-
-    }
-
-    // effects: edit pet month button
-    public void editPetMonth() {
-
-    }
-
-    // effects: displays pet name and month
+    // MODIFIES: this
+    // EFFECTS: displays pet name and month as an intro label
     public void displayIntro() {
 
-        JLabel intro = new JLabel("Hello! I am " + pet.getName() + "!" + "\nHere to help you with your finances for "
-                + pet.getMonth() + ":) ");
-        intro.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panel.add(intro);
+        JLabel intro1 = new JLabel("Hello! I am " + pet.getName() + "! ");
+        JLabel intro2 = new JLabel("Here to help you with your finances for " + pet.getMonth() + " :)");
+        intro1.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(intro1);
+        intro2.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panel.add(intro2);
 
     }
 
-    // effects: displays pet's health bar
+    // MODIFIES: this
+    // EFFECTS: displays health bar and health score label based on current pet health
     public void displayHealthBar() {
-        healthBar = new JProgressBar(-100, 100);
 
         double health = pet.getHealth();
         int intHealth = (int) Math.round(health);
 
+        healthBar = new JProgressBar(-100, 100);
+        
         healthBar.setValue(intHealth);
         healthBar.setMaximumSize(new Dimension(200, 20));
 
@@ -123,8 +121,8 @@ public class PetFrame extends JFrame {
 
     }
 
-    // refresh balance before trying to refresh health
-    // effects: button to refresh health
+    // MODIFIES: this
+    // EFFECTS: adds a refresh button that updates health bar and pet icon
     public void refreshHealthButton() {
 
         JButton refreshHealth = new JButton("Refresh Health");
@@ -135,6 +133,8 @@ public class PetFrame extends JFrame {
 
     }
 
+    // MODIFIES: this
+    // EFFECTS: updates health bar, health label, and pet icon to reflect current health
     public void refreshHealth() {
         double health = pet.getHealth();
         int intHealth = (int) Math.round(health);
