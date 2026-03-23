@@ -3,7 +3,6 @@ package ui.GUI;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.HashMap;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -11,6 +10,9 @@ import javax.swing.table.TableRowSorter;
 
 import model.*;
 
+/*
+ * Represents the Income window for viewing, adding, and filtering income entries
+ */
 public class IncomeFrame extends JFrame implements ActionListener {
 
     private JPanel viewIncomePanel;
@@ -25,7 +27,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
     private BarGraph barGraph;
     private Runnable onUpdate;
 
-    // creates new income frame
+    // EFFECTS: sets up Income window with income table and bar graph panels
     public IncomeFrame(Pet pet, Runnable onUpdate) {
         this.pet = pet;
         this.onUpdate = onUpdate;
@@ -40,7 +42,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
         setVisible(true);
     }
 
-    // effects: renders addIncome
+    // MODIFIES: this
+    // EFFECTS: constructs income view panel with table, filters, and total label
     public void viewIncomePanel() {
         viewIncomePanel = new JPanel();
         viewIncomePanel.setBackground(Color.pink);
@@ -53,7 +56,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
     }
 
-    // effects: creates a top panel that has the add button and filter button
+    // MODIFIES: this
+    // EFFECTS: constructs top panel with add button and month filter
     public void addTopPanel() {
         topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
@@ -62,7 +66,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
         viewIncomePanel.add(topPanel, BorderLayout.NORTH);
     }
 
-    // effects: creates a filter button that filters using month
+    /// MODIFIES: this
+    // EFFECTS: adds a month filter dropdown to the top panel
     public void createFilter() {
         String[] months = {
                 "All", "Jan", "Feb", "Mar", "Apr",
@@ -71,14 +76,14 @@ public class IncomeFrame extends JFrame implements ActionListener {
         };
 
         monthFilter = new JComboBox<>(months);
-
         monthFilter.addActionListener(e -> filterTable());
 
         topPanel.add(new JLabel("Filter:"));
         topPanel.add(monthFilter);
     }
 
-    // effects: filter table using selected month
+    // MODIFIES: this
+    // EFFECTS: filters income table by selected month; shows all if "All" is selected
     public void filterTable() {
         String selectedMonth = (String) monthFilter.getSelectedItem();
 
@@ -89,7 +94,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
         }
     }
 
-    // Effects: creates a button with actionlistener call to add income
+    // MODIFIES: this
+    // EFFECTS: adds an Add Income button to the top panel
     public void addIncomeButton() {
         addIncomeButton = new JButton("Add Income");
         addIncomeButton.addActionListener(e -> addIncome());
@@ -97,14 +103,15 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
     }
 
-    // effects: pop-up dialogue box to addIncome, asking for month and amount
+    // MODIFIES: this
+    // EFFECTS: prompts user for income amount and month, adds income to pet,
+    //          refreshes table and total label, updates bar graph and balance
     public void addIncome() {
         String amountStr = JOptionPane.showInputDialog("Enter income amount:");
         int amount = Integer.parseInt(amountStr);
 
         String month = JOptionPane.showInputDialog("Enter month:");
-        String lowerMonth = month.toLowerCase();
-        String formattedMonth = lowerMonth.substring(0, 1).toUpperCase() + lowerMonth.substring(1);
+        String formattedMonth = month.substring(0, 1).toUpperCase() + month.substring(1).toLowerCase();
 
         Income income = new Income(amount, formattedMonth);
         pet.getIncomes().add(income);
@@ -120,7 +127,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
 
 
-    // effects: updates total income once new income is added
+    // MODIFIES: this
+    // EFFECTS: updates total income label to reflect current total for pet's month
     public void updateTotalIncome() {
         String month = pet.getMonth();
 
@@ -129,7 +137,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
                         pet.getIncomes().totalIncomes(month));
     }
 
-    // effects: adds newly added income to viewAllIncomes()
+    // MODIFIES: this
+    // EFFECTS: clears and redoes income table with all current income entries
     public void refreshIncome() {
 
         DefaultTableModel model = (DefaultTableModel) incomeTable.getModel();
@@ -144,7 +153,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
     }
 
-    // effects: lists all income with amount and month
+    // MODIFIES: this
+    // EFFECTS: creates income table with Month and Amount columns, populates with existing data
     public void viewAllIncome() {
 
         String[] columns = { "Month", "Amount" };
@@ -163,6 +173,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds total income label for pet's month to the bottom of the income panel
     public void totalIncomeLabel() {
         String month = pet.getMonth();
         totalIncomeLabel = new JLabel("Total Income for " + month + ": " + pet.getIncomes().totalIncomes(month));
@@ -171,7 +183,8 @@ public class IncomeFrame extends JFrame implements ActionListener {
 
     }
 
-    // effects: renders view income
+    // MODIFIES: this
+    // EFFECTS: constructs bar graph panel with a refresh button and adds it to frame
     public void barGraphPanel() {
 
         barGraphPanel = new JPanel(new BorderLayout());
@@ -180,7 +193,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
         barGraph = new BarGraph(pet);
         barGraph.setBackground(Color.pink);
 
-        JButton refreshGraph = new JButton("Refresh Graph after new Expense");
+        JButton refreshGraph = new JButton("Refresh Bar after new Expense");
         refreshGraph.addActionListener(e -> barGraph.repaint());
 
         barGraphPanel.add(refreshGraph, BorderLayout.NORTH);
