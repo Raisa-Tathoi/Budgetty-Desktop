@@ -45,7 +45,7 @@ public class BarGraph extends JPanel {
         expenseBar(g, width, height, baseY, totalExpense, max);
     }
 
-    // effects: builds income bar
+    // EFFECTS: draws the income bar with label and amount
     public void incomeBar(Graphics g, int width, int height, int baseY, int totalIncome, int max) {
         int incomeHeight = (int) ((double) totalIncome / max * (height - 100));
         int incomeX = width / 3;
@@ -57,6 +57,7 @@ public class BarGraph extends JPanel {
 
     }
 
+    // EFFECTS: draws the expense bar with label and amount
     public void expenseBar(Graphics g, int width, int height, int baseY, int totalExpense, int max) {
         int expenseHeight = (int) ((double) totalExpense / max * (height - 100));
         int expenseX = 2 * width / 3;
