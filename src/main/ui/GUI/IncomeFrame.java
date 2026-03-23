@@ -30,7 +30,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
         this.pet = pet;
         this.onUpdate = onUpdate;
         setTitle("Income");
-        setSize(700, 500);
+        setSize(1000, 500);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLayout(new GridLayout(1, 2, 10, 0));
 

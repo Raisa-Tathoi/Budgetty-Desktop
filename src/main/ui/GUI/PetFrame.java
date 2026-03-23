@@ -16,12 +16,16 @@ public class PetFrame extends JFrame {
     public PetFrame(Pet pet) {
         this.pet = pet;
         setTitle("Pet");
-        setSize(500, 500);
+        setSize(700, 500);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation(screenSize.width - getWidth(), screenSize.height - getHeight());
 
         mainPanel();
         panel.add(Box.createVerticalGlue());
         
+
         displayIntro();
         feedPetButton();
         renderPet();
@@ -36,7 +40,7 @@ public class PetFrame extends JFrame {
     // effects: constructs a main panel
     public void mainPanel() {
         panel = new JPanel();
-        panel.setBackground(Color.PINK);
+        panel.setBackground(Color.getHSBColor(0.60f, 0.308f, 0.992f));
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         setContentPane(panel);
 

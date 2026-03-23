@@ -30,7 +30,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
         pet = new Pet("Rosa", "May");
 
         setTitle("Budget Friend");
-        setSize(500, 500);
+        setSize(700, 500);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -41,7 +41,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
         });
 
         setLayout(new BorderLayout());
-        centreOnScreen();
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation(screenSize.width - getWidth(), 0);
 
         loadPopUp();
 
@@ -171,7 +172,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
     // EFFECTS: renders pet image
     public void renderPet() {
 
-        ImageIcon icon = new ImageIcon("images/cat.png");
+        ImageIcon icon = new ImageIcon("images/fun_cat.jpg");
         Image img = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         ImageIcon scaledIcon = new ImageIcon(img);
 
@@ -198,14 +199,14 @@ public class BudgetFrame extends JFrame implements ActionListener {
         petButton.addActionListener(e -> new PetFrame(pet));
 
     }
-
+/* 
     // Centres frame on desktop
     // MODIFIES: this
     // EFFECTS: location of frame is set so frame is centred on desktop
     private void centreOnScreen() {
         Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
         setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
-    }
+    } */
 
     // override action performed from actionlistener
     @Override

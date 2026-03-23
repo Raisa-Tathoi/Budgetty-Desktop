@@ -123,17 +123,19 @@ public class PieChart extends JPanel {
         int legendX = 20;
         g2.setFont(new Font("SansSerif", Font.PLAIN, 12));
 
-        for (int i = 0; i < categories.size(); i++) {
-            String category = categories.get(i);
-            int value = categoryMap.get(category);
+        int i = 0;
+
+        for (String c : categories) {
+            int value = categoryMap.get(c);
             int pct = (int) Math.round(100.0 * value / totalExpense);
 
             g2.setColor(COLOURS[i % COLOURS.length]);
             g2.fillRect(legendX, legendY - 12, 14, 14);
 
             g2.setColor(Color.BLACK);
-            g2.drawString(category + ": $" + value + " (" + pct + "%)", legendX + 20, legendY);
+            g2.drawString(c + ": $" + value + " (" + pct + "%)", legendX + 20, legendY);
             legendY += 20;
+            i++;
         }
     }
 

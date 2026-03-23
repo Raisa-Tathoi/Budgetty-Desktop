@@ -41,6 +41,9 @@ public class ExpenseFrame extends JFrame implements ActionListener {
 
         setLayout(new GridLayout(1, 2, 10, 0));
 
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation(0, screenSize.height - getHeight());
+
         viewExpensePanel();
         updateData();
         PieChartPanel();
