@@ -237,11 +237,11 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         DefaultTableModel model = (DefaultTableModel) expenseTable.getModel();
         model.setRowCount(0);
 
-        for (Expense i : pet.getExpenses().getExpenses()) {
+        for (Expense e : pet.getExpenses().getExpenses()) {
             model.addRow(new Object[] {
-                    i.getMonth(),
-                    i.getAmount(),
-                    i.getCategory(),
+                    e.getMonth(),
+                    e.getAmount(),
+                    e.getCategory(),
             });
         }
 
