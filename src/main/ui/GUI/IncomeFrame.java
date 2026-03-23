@@ -1,4 +1,4 @@
-package ui.GUI;
+package ui.gui;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,11 +8,13 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.*;
 
 /*
  * Represents the Income window for viewing, adding, and filtering income entries
  */
+@ExcludeFromJacocoGeneratedReport
 public class IncomeFrame extends JFrame implements ActionListener {
 
     private JPanel viewIncomePanel;
@@ -133,8 +135,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
         String month = pet.getMonth();
 
         totalIncomeLabel.setText(
-                "Total Income for " + month + ": " +
-                        pet.getIncomes().totalIncomes(month));
+                "Total Income for " + month + ": " + pet.getIncomes().totalIncomes(month));
     }
 
     // MODIFIES: this

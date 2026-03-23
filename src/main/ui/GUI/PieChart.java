@@ -1,4 +1,4 @@
-package ui.GUI;
+package ui.gui;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -33,8 +33,8 @@ public class PieChart extends JPanel {
     private final ArrayList<String> categories;
     private Graphics2D g2;
     private int diameter;
-    private int x;
-    private int y;
+    private int xaxis;
+    private int yaxis;
 
     // EFFECTS: creates a pie chart with the given category map and total expense
     public PieChart(Map<String, Integer> categoryMap, int totalExpense) {
@@ -65,8 +65,8 @@ public class PieChart extends JPanel {
     // EFFECTS: draws pie chart slices with colours from COLOURS array
     public void buildChart() {
         diameter = Math.min(getWidth(), getHeight() - 120) - 40;
-        x = (getWidth() - diameter) / 2;
-        y = 20;
+        xaxis = (getWidth() - diameter) / 2;
+        yaxis = 20;
 
         int startAngle = 0;
         for (int i = 0; i < categories.size(); i++) {
@@ -79,11 +79,11 @@ public class PieChart extends JPanel {
                     : (int) Math.round(360.0 * value / totalExpense);
 
             g2.setColor(COLOURS[i % COLOURS.length]);
-            g2.fillArc(x, y, diameter, diameter, startAngle, arcAngle);
+            g2.fillArc(xaxis, yaxis, diameter, diameter, startAngle, arcAngle);
 
             // thin white border between slices
             g2.setColor(Color.WHITE);
-            g2.drawArc(x, y, diameter, diameter, startAngle, arcAngle);
+            g2.drawArc(xaxis, yaxis, diameter, diameter, startAngle, arcAngle);
 
             startAngle += arcAngle;
         }
@@ -91,7 +91,7 @@ public class PieChart extends JPanel {
 
     // EFFECTS: draws legend with colour swatch, category name, amount, and percentage
     public void buildLegend() {
-        int legendY = y + diameter + 20;
+        int legendY = yaxis + diameter + 20;
         int legendX = 20;
         g2.setFont(new Font("SansSerif", Font.PLAIN, 12));
 

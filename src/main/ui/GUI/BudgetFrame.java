@@ -1,4 +1,4 @@
-package ui.GUI;
+package ui.gui;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -6,12 +6,15 @@ import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.*;
 import persistence.*;
 
 /*
  * Represents the main window in which the BudgetApp is displayed
  */
+@ExcludeFromJacocoGeneratedReport
 public class BudgetFrame extends JFrame implements ActionListener {
 
     private Pet pet;

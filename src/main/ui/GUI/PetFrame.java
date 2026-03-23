@@ -1,12 +1,15 @@
-package ui.GUI;
+package ui.gui;
 
 import java.awt.*;
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.*;
 
 /*
  * Represents the Pet window displaying pet info, health, and actions
  */
+@ExcludeFromJacocoGeneratedReport
 public class PetFrame extends JFrame {
 
     private Pet pet;

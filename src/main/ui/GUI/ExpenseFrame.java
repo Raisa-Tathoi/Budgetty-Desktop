@@ -1,4 +1,4 @@
-package ui.GUI;
+package ui.gui;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -10,11 +10,13 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.*;
 
 /*
  * Represents the Expense window for viewing, adding, and filtering expense entries
  */
+@ExcludeFromJacocoGeneratedReport
 public class ExpenseFrame extends JFrame implements ActionListener {
 
     private JPanel viewExpensePanel;
@@ -155,8 +157,8 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         String formattedMonth = lowerMonth.substring(0, 1).toUpperCase() + lowerMonth.substring(1);
 
         String category = selectCategory();
-        Expense Expense = new Expense(amount, formattedMonth, category);
-        pet.getExpenses().add(Expense);
+        Expense expense = new Expense(amount, formattedMonth, category);
+        pet.getExpenses().add(expense);
 
         refreshExpense();
         updateTotalExpense();
@@ -227,8 +229,7 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         String month = pet.getMonth();
 
         totalExpenseLabel.setText(
-                "Total Expense for " + month + ": " +
-                        pet.getExpenses().totalExpenses(month));
+                "Total Expense for " + month + ": " + pet.getExpenses().totalExpenses(month));
     }
 
     // effects: adds newly added Expense to viewAllExpenses()
