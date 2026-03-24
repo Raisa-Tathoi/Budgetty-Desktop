@@ -3,6 +3,7 @@ package ui.gui;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -257,6 +258,7 @@ public class ExpenseFrame extends JFrame implements ActionListener {
         expenseTable = new JTable(model);
 
         sorter = new TableRowSorter<>(model);
+        sorter.setComparator(1, Comparator.comparingInt(a -> Integer.parseInt(a.toString())));
         expenseTable.setRowSorter(sorter);
 
         JScrollPane scroll = new JScrollPane(expenseTable);

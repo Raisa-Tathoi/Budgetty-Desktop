@@ -3,6 +3,7 @@ package ui.gui;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Comparator;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -164,6 +165,7 @@ public class IncomeFrame extends JFrame implements ActionListener {
         incomeTable = new JTable(model);
 
         sorter = new TableRowSorter<>(model);
+        sorter.setComparator(1, Comparator.comparingInt(a -> Integer.parseInt(a.toString())));
         incomeTable.setRowSorter(sorter);
 
         JScrollPane scroll = new JScrollPane(incomeTable);
