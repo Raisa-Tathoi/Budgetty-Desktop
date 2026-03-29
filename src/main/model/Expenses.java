@@ -23,6 +23,7 @@ public class Expenses implements Writable {
     // EFFECTS: adds an expense to list of expenses
     public void add(Expense expense) {
         expenses.add(expense);
+        EventLog.getInstance().logEvent(new Event("Expense added: " + expense.getMonth() + " | " + "$" + expense.getAmount()));
     }
 
     public List<Expense> getExpenses() {
@@ -41,6 +42,7 @@ public class Expenses implements Writable {
             }
         } 
         return totalExpense;
+        
     }
 
     //REQUIRES: month to be a valid month, category to be a string with <= 1 char
@@ -54,7 +56,8 @@ public class Expenses implements Writable {
                     totalExpense = totalExpense + e.getAmount();
                 }                
             }
-        } 
+        }
+        
         return totalExpense;
     }
 

@@ -43,15 +43,15 @@ Like a pet whose state depended on our month savings!!
 - You can reload the state of my application by selecting "Yes" on the pop up when you first try to run the application.
 - Be sure to click the refreshHealth button in Pet when balance changes.
 
-# Title
 
-## A subtitle
+## Phase 4: Task 2
+Sun Mar 29 15:43:08 PDT 2026
+Income added: May | $200
+Sun Mar 29 15:43:28 PDT 2026
+Expense added: May | $300
+Sun Mar 29 15:43:34 PDT 2026
+Pet fed!
+Sun Mar 29 15:43:41 PDT 2026
+Pet fed!
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
-
-An example of text with **bold** and *italic* fonts.  
-
-Can only refresh cat health once Balance is refreshed
+Could not add logs for filtering because the filter function works by filtering the table and calling built in javax.swing functions instead of calling methods from the model package.

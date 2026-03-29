@@ -21,6 +21,7 @@ public class Incomes implements Writable {
     // EFFECTS: adds an income to list of incomes
     public void add(Income income) {
         incomes.add(income);
+        EventLog.getInstance().logEvent(new Event("Income added: " + income.getMonth() + " | " + "$" + income.getAmount()));
     }
 
     public List<Income> getIncomes() {
@@ -38,7 +39,7 @@ public class Incomes implements Writable {
                 totalIncome = totalIncome + i.getAmount();
             
             }
-        } 
+        }
         return totalIncome;
 
     }

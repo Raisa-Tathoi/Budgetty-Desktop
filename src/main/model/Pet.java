@@ -87,6 +87,7 @@ public class Pet implements Writable {
         } else {
             health = MAX_HEALTH;
         }
+        EventLog.getInstance().logEvent(new Event("Pet fed!"));
     }
 
     // MODIFIES: this

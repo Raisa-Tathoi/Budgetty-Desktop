@@ -1,70 +1,11 @@
 {
-    "incomes": {"income": [
-        {
-            "amount": 200,
-            "month": "March"
-        },
-        {
-            "amount": 500,
-            "month": "March"
-        },
-        {
-            "amount": 60,
-            "month": "March"
-        },
-        {
-            "amount": 1000,
-            "month": "March"
-        },
-        {
-            "amount": 1000,
-            "month": "March"
-        }
-    ]},
-    "lastSavings": 240,
-    "month": "March",
-    "name": "Rosa",
-    "health": 24,
-    "expenses": {"expense": [
-        {
-            "amount": 300,
-            "month": "March",
-            "category": "Miscellaneous"
-        },
-        {
-            "amount": 400,
-            "month": "March",
-            "category": "Bills"
-        },
-        {
-            "amount": 700,
-            "month": "March",
-            "category": "Food"
-        },
-        {
-            "amount": 50,
-            "month": "March",
-            "category": "Food"
-        },
-        {
-            "amount": 70,
-            "month": "March",
-            "category": "Transport"
-        },
-        {
-            "amount": 1000,
-            "month": "March",
-            "category": "Miscellaneous"
-        },
-        {
-            "amount": 400,
-            "month": "May",
-            "category": "Miscellaneous"
-        },
-        {
-            "amount": 100,
-            "month": "May",
-            "category": "Miscellaneous"
-        }
-    ]}
+    "incomes": {"income": [{
+        "amount": 20,
+        "month": "May"
+    }]},
+    "lastSavings": 20,
+    "month": "May",
+    "name": "James",
+    "health": 4,
+    "expenses": {"expense": []}
 }

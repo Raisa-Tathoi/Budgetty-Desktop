@@ -9,6 +9,7 @@ import javax.swing.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.*;
+import model.Event;
 import persistence.*;
 
 /*
@@ -204,13 +205,21 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
         if (result == JOptionPane.YES_OPTION) {
             savePet();
+            printEvent();
             System.exit(0);
         } else if (result == JOptionPane.NO_OPTION) {
+            printEvent();
             System.exit(0);
         } else if (result == JOptionPane.CANCEL_OPTION) {
             return;
         }
 
+    }
+
+    private void printEvent() {
+        for (Event event : EventLog.getInstance()) {
+                    System.out.println(event);
+                }
     }
 
     // override action performed from actionlistener
