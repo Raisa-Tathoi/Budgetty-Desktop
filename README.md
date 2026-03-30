@@ -55,3 +55,8 @@ Sun Mar 29 15:43:41 PDT 2026
 Pet fed!
 
 Could not add logs for filtering because the filter function works by filtering the table and calling built in javax.swing functions instead of calling methods from the model package.
+
+## Phase 4: Task 3
+I would introduce an abstract class that both Incomes and Expenses would extend. Currently, these two classes share a very simlar outline: both have a list of items, implement Writable, and both implement add(), toJSon() & total(). I would extract the shared behaviour into the parent class to reduce code duplication and make the design easier to maintain. The same refactoring would be applied to Income and Expense themselves (since they share the same fields along with getters, setters and toJson() logic). The subclasses could implement any aditional class specific methods like category filtering. I would also explicitly add filtering methods to the model classes such as filterMonth() on INcomes and Expenses. But right now Im relying on Java's built-in TableRowSorter and regex filters in the GUI. Moving filtering into model would keep the UI code more basic, make filtering easier to test and log. 
+
+My second factoring would be in the UI layer. IncomeFrame and ExpenseFrame are currently separate JFrame windows but I would like to redesign them as JPanel subclasses so that they are in the BudgetFrame. This would give the project a more cohesive single-window layout rather than having multiple floating windows. I would also mirror the abstraction from model package into the GUI for IncomePanel and ExpensePanel since they have a lot of the same structure, buttons and behaviour for adding & viewing.
