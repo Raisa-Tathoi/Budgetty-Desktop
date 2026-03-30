@@ -23,7 +23,8 @@ public class Expenses implements Writable {
     // EFFECTS: adds an expense to list of expenses
     public void add(Expense expense) {
         expenses.add(expense);
-        EventLog.getInstance().logEvent(new Event("Expense added: " + expense.getMonth() + " | " + "$" + expense.getAmount()));
+        String description = "Expense added: " + expense.getMonth() + " | " + "$" + expense.getAmount();
+        EventLog.getInstance().logEvent(new Event(description));
     }
 
     public List<Expense> getExpenses() {

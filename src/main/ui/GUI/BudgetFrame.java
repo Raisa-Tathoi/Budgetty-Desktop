@@ -81,10 +81,9 @@ public class BudgetFrame extends JFrame implements ActionListener {
         add(panel, BorderLayout.CENTER);
     }
 
-
     // MODIFIES: this
     // EFFECTS: opens a pop up asking to load previous data;
-    //          loads pet if YES, creates new pet if NO
+    // loads pet if YES, creates new pet if NO
     public void loadPopUp() {
         int result = JOptionPane.showConfirmDialog(
                 this,
@@ -108,7 +107,7 @@ public class BudgetFrame extends JFrame implements ActionListener {
             System.out.println("Loaded pet!");
         } catch (Exception e) {
             System.out.println("Unable to load pet, starting new.");
-            pet = new Pet("Rosa", "May"); 
+            pet = new Pet("Rosa", "May");
         }
 
     }
@@ -151,7 +150,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
     }
 
     // MODIFIES: this
-    // EFFECTS: renders Main menu buttons (income, expense and pet) and adds them to panel
+    // EFFECTS: renders Main menu buttons (income, expense and pet) and adds them to
+    // panel
     public void renderMainButtons() {
         JButton incomeButton = new JButton("Income");
         incomeButton.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -218,8 +218,8 @@ public class BudgetFrame extends JFrame implements ActionListener {
 
     private void printEvent() {
         for (Event event : EventLog.getInstance()) {
-                    System.out.println(event);
-                }
+            System.out.println(event);
+        }
     }
 
     // override action performed from actionlistener
